@@ -14,6 +14,8 @@ const messages = {
     ok_register: "Check your email to confirm your account.",
     ok_forgot: "If this account exists, an email has been sent.",
     ok_reset: "Password updated.",
+    err_match: "The two passwords do not match.",
+    err_link: "This link is invalid or expired. Request a new one.",
   },
   fr: {
     login: "Se connecter", register: "Créer un compte", logout: "Se déconnecter",
@@ -28,6 +30,8 @@ const messages = {
     ok_register: "Consulte tes courriels pour confirmer ton compte.",
     ok_forgot: "Si ce compte existe, un courriel a été envoyé.",
     ok_reset: "Mot de passe modifié.",
+    err_match: "Les deux mots de passe ne correspondent pas.",
+    err_link: "Ce lien est invalide ou expiré. Demandes-en un nouveau.",
   },
 };
 
