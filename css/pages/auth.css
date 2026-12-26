@@ -1024,3 +1024,218 @@
         text-align: center;
     }
 }
+
+/* =========================================
+   BROOKS-CAMPUS PASSWORD RECOVERY
+========================================= */
+
+.recovery-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100vh;
+    padding: 32px clamp(20px, 5vw, 65px) 22px;
+    background:
+        radial-gradient(circle at 50% 43%, rgba(36,87,214,0.055), transparent 38%),
+        #f6f8fc;
+}
+
+.recovery-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 20px;
+}
+
+.recovery-brand {
+    color: #14213d;
+    text-decoration: none;
+}
+
+.recovery-brand .brand-symbol {
+    background: #14213d;
+    border-color: rgba(20,33,61,0.1);
+}
+
+.recovery-back-link {
+    color: #667085;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.recovery-back-link:hover {
+    color: #2457d6;
+}
+
+.recovery-card {
+    width: 100%;
+    max-width: 460px;
+    margin: 55px auto;
+    padding: 43px 42px;
+    border: 1px solid #edf0f5;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 15px 50px rgba(20,33,61,0.055);
+}
+
+.recovery-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 26px;
+    border: 1px solid #dce7ff;
+    border-radius: 17px;
+    color: #2457d6;
+    background: #edf3ff;
+}
+
+.recovery-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.recovery-card .form-eyebrow {
+    margin-bottom: 12px;
+}
+
+.recovery-card h1 {
+    margin: 0;
+    color: #172033;
+    font-size: clamp(25px, 4vw, 32px);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -1.2px;
+}
+
+.recovery-description {
+    margin: 13px 0 27px;
+    color: #7b8495;
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+.recovery-card .auth-form {
+    gap: 22px;
+}
+
+.recovery-card .auth-submit {
+    margin-top: 5px;
+}
+
+.recovery-message {
+    margin-bottom: 18px;
+}
+
+.recovery-divider {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin: 29px 0 22px;
+}
+
+.recovery-divider span {
+    flex: 1;
+    height: 1px;
+    background: #edf0f5;
+}
+
+.recovery-divider small {
+    color: #a0a8b5;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+}
+
+.recovery-bottom-text {
+    margin: 0;
+    color: #858e9e;
+    font-size: 11px;
+    text-align: center;
+}
+
+.recovery-bottom-text a {
+    margin-left: 3px;
+    color: #2457d6;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.recovery-bottom-text a:hover {
+    text-decoration: underline;
+}
+
+.reset-card .recovery-description {
+    margin-bottom: 25px;
+}
+
+.reset-bottom-text {
+    margin-top: 25px;
+}
+
+.recovery-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    padding-top: 19px;
+    border-top: 1px solid #e8ecf2;
+    color: #98a2b3;
+    font-size: 10px;
+}
+
+.recovery-footer div {
+    display: flex;
+    gap: 19px;
+}
+
+.recovery-footer a {
+    color: #858e9e;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.recovery-footer a:hover {
+    color: #2457d6;
+}
+
+@media (max-width: 520px) {
+    .recovery-page {
+        padding: 22px 18px;
+    }
+
+    .recovery-card {
+        margin: 38px auto;
+        padding: 32px 23px;
+        border-radius: 15px;
+    }
+
+    .recovery-card h1 {
+        font-size: 26px;
+    }
+
+    .recovery-footer {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .recovery-footer div {
+        gap: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .recovery-page *,
+    .recovery-page *::before,
+    .recovery-page *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
