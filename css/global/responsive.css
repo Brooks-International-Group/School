@@ -1,0 +1,158 @@
+
+/* =========================================
+   RESPONSIVE DESIGN
+   School Platform
+========================================= */
+
+/* TABLETS */
+
+@media (max-width: 1024px) {
+
+    :root {
+        --sidebar-width: 220px;
+    }
+
+    .main-content {
+        padding: var(--space-6);
+    }
+
+    .topbar {
+        padding-inline: var(--space-6);
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* SMALL TABLETS AND LARGE PHONES */
+
+@media (max-width: 768px) {
+
+    :root {
+        --header-height: 64px;
+    }
+
+    .container {
+        width: min(100% - 32px, var(--container-width));
+    }
+
+    .site-nav {
+        display: none;
+    }
+
+    .header-inner {
+        gap: var(--space-3);
+    }
+
+    .dashboard-layout {
+        display: block;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-wrapper {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding-inline: var(--space-4);
+    }
+
+    .main-content {
+        padding: var(--space-5) var(--space-4);
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-4);
+    }
+
+    .page-actions {
+        flex-wrap: wrap;
+    }
+
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: min(100% - 24px, var(--container-width));
+    }
+
+    .main-content {
+        padding: var(--space-4) 12px;
+    }
+
+    .topbar {
+        padding-inline: 12px;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card {
+        padding: var(--space-4);
+    }
+
+    .btn {
+        min-height: 44px;
+    }
+
+    .btn-mobile-block {
+        width: 100%;
+    }
+
+    .header-actions {
+        gap: var(--space-2);
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .section {
+        padding-block: var(--space-8);
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
