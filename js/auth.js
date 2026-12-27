@@ -2,10 +2,10 @@ import { supabase } from "./supabase.js";
 
 const pageUrl = (page) => new URL(page, window.location.href).href;
 
-export const signUp = ({ firstName, lastName, email, password }) =>
+export const signUp = ({ firstName, lastName, email, password, language }) =>
   supabase.auth.signUp({
     email, password,
-    options: { data: { first_name: firstName, last_name: lastName }, emailRedirectTo: pageUrl("login.html") },
+    options: { data: { first_name: firstName, last_name: lastName, preferred_language: language }, emailRedirectTo: pageUrl("login.html") },
   });
 
 export const signIn = ({ email, password }) => supabase.auth.signInWithPassword({ email, password });
@@ -32,6 +32,8 @@ export async function getContext() {
 }
 
 export function homeFor(roles) {
+  // Une invitation en attente passe avant le tableau de bord.
+  try { if (localStorage.getItem("invite")) return "invite.html"; } catch {}
   const pages = {
     platform_admin: "admin-dashboard.html",
     director: "director-dashboard.html",
