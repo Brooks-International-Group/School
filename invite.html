@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Accept Invitation | BROOKS-Campus</title>
+  <meta
+    name="description"
+    content="Accept your invitation to join BROOKS-Campus."
+  >
+  <meta name="theme-color" content="#080808">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/auth.css">
+
+  <style>
+    .invite-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--background, #f6f8fc);
+    }
+
+    .invite-header {
+      width: 100%;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border, #e5eaf1);
+    }
+
+    .invite-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--secondary, #14213d);
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    .invite-brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--primary, #2457d6);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .invite-header-label {
+      color: var(--text-secondary, #667085);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .invite-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+
+    .invite-card {
+      width: 100%;
+      max-width: 460px;
+      padding: 42px;
+      background: #ffffff;
+      border: 1px solid var(--border, #e5eaf1);
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(20, 33, 61, 0.06);
+    }
+
+    .invite-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 25px;
+      border-radius: 16px;
+      background: #edf3ff;
+      color: var(--primary, #2457d6);
+    }
+
+    .invite-icon svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    .invite-eyebrow {
+      margin-bottom: 10px;
+      color: var(--primary, #2457d6);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .invite-title {
+      margin-bottom: 12px;
+      color: var(--secondary, #14213d);
+      font-size: clamp(25px, 5vw, 31px);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.2;
+    }
+
+    .invite-description {
+      margin-bottom: 28px;
+      color: var(--text-secondary, #667085);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .invite-loading,
+    .invite-error,
+    .invite-notice {
+      padding: 13px 15px;
+      margin-bottom: 18px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .invite-loading {
+      background: #edf3ff;
+      color: #2457d6;
+    }
+
+    .invite-error {
+      background: #fff0f0;
+      border: 1px solid #ffd6d6;
+      color: #b42318;
+    }
+
+    .invite-notice {
+      background: #ecfdf3;
+      border: 1px solid #abefc6;
+      color: #067647;
+    }
+
+    .invite-guest {
+      padding-top: 20px;
+      border-top: 1px solid var(--border, #e5eaf1);
+    }
+
+    .invite-guest p {
+      margin-bottom: 16px;
+      color: var(--text-secondary, #667085);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .invite-actions {
+      display: grid;
+      gap: 11px;
+    }
+
+    .invite-action {
+      width: 100%;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s ease;
+    }
+
+    .invite-action-primary {
+      background: var(--primary, #2457d6);
+      color: #ffffff;
+    }
+
+    .invite-action-primary:hover {
+      background: var(--primary-hover, #1946b8);
+    }
+
+    .invite-action-secondary {
+      background: #ffffff;
+      border: 1px solid var(--border, #e5eaf1);
+      color: var(--secondary, #14213d);
+    }
+
+    .invite-action-secondary:hover {
+      background: #f6f8fc;
+    }
+
+    .invite-submit {
+      width: 100%;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--primary, #2457d6);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .invite-submit:hover:not(:disabled) {
+      background: var(--primary-hover, #1946b8);
+    }
+
+    .invite-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .invite-security {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 22px;
+      color: var(--text-secondary, #667085);
+      font-size: 11px;
+    }
+
+    .invite-security svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .invite-footer {
+      padding: 22px 20px;
+      text-align: center;
+      color: var(--text-secondary, #667085);
+      font-size: 11px;
+    }
+
+    .invite-logout {
+      margin-top: 15px;
+      padding: 9px 16px;
+      border: 1px solid var(--border, #e5eaf1);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--secondary, #14213d);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .invite-logout:hover {
+      background: #f6f8fc;
+    }
+
+    @media (max-width: 520px) {
+      .invite-header {
+        min-height: 66px;
+        padding: 0 20px;
+      }
+
+      .invite-header-label {
+        display: none;
+      }
+
+      .invite-main {
+        padding: 28px 16px;
+      }
+
+      .invite-card {
+        padding: 30px 23px;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body class="invite-page" data-page="invite">
+
+  <header class="invite-header">
+    <a href="index.html" class="invite-brand" aria-label="BROOKS-Campus home">
+      <span class="invite-brand-mark">B</span>
+      <span>BROOKS-Campus</span>
+    </a>
+
+    <span class="invite-header-label">School invitation</span>
+  </header>
+
+  <main class="invite-main">
+    <section class="invite-card" aria-labelledby="invite-title">
+
+      <div class="invite-icon" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <line x1="19" y1="8" x2="19" y2="14"/>
+          <line x1="22" y1="11" x2="16" y2="11"/>
+        </svg>
+      </div>
+
+      <p class="invite-eyebrow">BROOKS-Campus</p>
+
+      <h1 class="invite-title" id="invite-title">
+        You're invited.
+      </h1>
+
+      <p class="invite-description">
+        You've received an invitation to join a school on BROOKS-Campus.
+        Accept your invitation to access your account and continue.
+      </p>
+
+      <div
+        id="loading"
+        class="invite-loading"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        Processing your invitation...
+      </div>
+
+      <div
+        id="error"
+        class="invite-error"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      ></div>
+
+      <div
+        id="notice"
+        class="invite-notice"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <div id="invite-guest" class="invite-guest" hidden>
+        <p>
+          To accept this invitation, sign in to your existing account
+          or create an account using the email address that received it.
+        </p>
+
+        <div class="invite-actions">
+          <a href="login.html" class="invite-action invite-action-primary">
+            Sign in
+          </a>
+
+          <a href="register.html" class="invite-action invite-action-secondary">
+            Create an account
+          </a>
+        </div>
+      </div>
+
+      <form id="invite-form" hidden>
+        <button
+          type="submit"
+          id="accept-button"
+          class="invite-submit"
+        >
+          Accept invitation
+        </button>
+      </form>
+
+      <button
+        type="button"
+        id="logout-btn"
+        class="invite-logout"
+        hidden
+      >
+        Sign out
+      </button>
+
+      <div class="invite-security">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="11" width="18" height="11" rx="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Secure invitation · BROOKS-Campus
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="invite-footer">
+    © 2026 BROOKS-Campus. All rights reserved.
+  </footer>
+
+  <script type="module" src="js/pages/invite.js"></script>
+
+</body>
+</html>
