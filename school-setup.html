@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Set Up Your School | BROOKS-Campus</title>
+  <meta name="description" content="Set up your school on BROOKS-Campus.">
+  <meta name="theme-color" content="#080808">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/director.css">
+</head>
+
+<body class="director-page" data-role="director">
+
+  <header class="director-topbar">
+    <a href="index.html" class="director-brand">
+      <span class="director-brand-mark">B</span>
+      <span>BROOKS-Campus</span>
+    </a>
+
+    <span class="director-topbar-label">School administration</span>
+  </header>
+
+  <main class="director-auth-main">
+    <section class="director-setup-card">
+
+      <div class="director-section-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21h18"/>
+          <path d="M5 21V7l8-4v18"/>
+          <path d="M19 21V11l-6-4"/>
+          <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>
+          <path d="M16 13v.01M16 16v.01M16 19v.01"/>
+        </svg>
+      </div>
+
+      <p class="director-eyebrow">DIRECTOR ACCOUNT</p>
+
+      <h1 class="director-page-title">Set up your school</h1>
+
+      <p class="director-description">
+        Start by adding your school's basic information.
+        You will be able to manage its academic structure and members
+        from your dashboard.
+      </p>
+
+      <div
+        id="loading"
+        class="director-message director-message-loading"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        Creating your school...
+      </div>
+
+      <div
+        id="error"
+        class="director-message director-message-error"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      ></div>
+
+      <form id="school-form" class="director-form">
+
+        <div class="director-field">
+          <label for="school-name">School name</label>
+          <input
+            type="text"
+            id="school-name"
+            name="school_name"
+            placeholder="Enter your school name"
+            autocomplete="organization"
+            maxlength="150"
+            required
+          >
+        </div>
+
+        <div class="director-field">
+          <label for="school-email">School email</label>
+          <input
+            type="email"
+            id="school-email"
+            name="school_email"
+            placeholder="school@example.com"
+            autocomplete="email"
+            maxlength="254"
+            required
+          >
+          <span class="director-field-hint">
+            Use an official email address for your school.
+          </span>
+        </div>
+
+        <button
+          type="submit"
+          id="school-button"
+          class="director-primary-button"
+        >
+          Create school
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M5 12h14"/>
+            <path d="m12 5 7 7-7 7"/>
+          </svg>
+        </button>
+
+      </form>
+
+      <div class="director-card-note">
+        <span class="director-note-dot"></span>
+        Your school information will be managed securely.
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="director-footer">
+    © 2026 BROOKS-Campus. All rights reserved.
+  </footer>
+
+  <script type="module" src="js/pages/school-setup.js"></script>
+</body>
+</html>
