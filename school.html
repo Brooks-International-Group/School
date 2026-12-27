@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>School | BROOKS-Campus</title>
+  <meta name="description" content="Discover this school on BROOKS-Campus.">
+  <meta name="theme-color" content="#080808">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/school.css">
+</head>
+
+<body class="public-school-page">
+
+  <header class="public-school-header">
+    <a href="index.html" class="public-school-brand">
+      <span class="public-school-brand-mark">B</span>
+      <span>BROOKS-Campus</span>
+    </a>
+
+    <a href="login.html" class="public-school-login">
+      Sign in
+    </a>
+  </header>
+
+  <main class="public-school-main">
+
+    <div class="public-school-container">
+
+      <div class="public-school-eyebrow">
+        <span class="public-school-eyebrow-dot"></span>
+        SCHOOL DIRECTORY
+      </div>
+
+      <div
+        id="loading"
+        class="public-school-message public-school-loading"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        Loading school information...
+      </div>
+
+      <div
+        id="error"
+        class="public-school-message public-school-error"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      ></div>
+
+      <section id="school-card" class="public-school-card" hidden>
+
+        <div class="public-school-card-top">
+          <div class="public-school-symbol" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"/>
+              <path d="M5 21V7l8-4v18"/>
+              <path d="M19 21V11l-6-4"/>
+              <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>
+              <path d="M16 13v.01M16 16v.01M16 19v.01"/>
+            </svg>
+          </div>
+
+          <span class="public-school-platform-label">
+            BROOKS-Campus SCHOOL
+          </span>
+        </div>
+
+        <div class="public-school-identity">
+          <h1 id="public-name">School name</h1>
+          <span id="public-type" class="public-school-type">
+            School type
+          </span>
+        </div>
+
+        <div class="public-school-divider"></div>
+
+        <section class="public-school-description-section">
+          <h2>About our school</h2>
+          <p id="public-description"></p>
+        </section>
+
+        <section class="public-school-details">
+          <h2>School information</h2>
+
+          <div class="public-school-detail-row">
+            <span class="public-school-detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+            </span>
+            <div>
+              <span class="public-school-detail-label">Location</span>
+              <strong id="public-city">—</strong>
+            </div>
+          </div>
+
+          <div class="public-school-detail-row">
+            <span class="public-school-detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-10 6L2 7"/>
+              </svg>
+            </span>
+            <div>
+              <span class="public-school-detail-label">Email</span>
+              <a id="public-email" href="#">—</a>
+            </div>
+          </div>
+
+          <div class="public-school-detail-row">
+            <span class="public-school-detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                  19.79 19.79 0 0 1-8.63-3.07
+                  19.5 19.5 0 0 1-6-6
+                  19.79 19.79 0 0 1-3.07-8.67
+                  A2 2 0 0 1 4.11 2h3
+                  a2 2 0 0 1 2 1.72
+                  c.12.96.35 1.9.69 2.8
+                  a2 2 0 0 1-.45 2.11L8.08 9.91
+                  a16 16 0 0 0 6 6l1.27-1.27
+                  a2 2 0 0 1 2.11-.45
+                  c.9.34 1.84.57 2.8.69
+                  A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <div>
+              <span class="public-school-detail-label">Phone</span>
+              <a id="public-phone" href="#">—</a>
+            </div>
+          </div>
+
+          <div class="public-school-detail-row">
+            <span class="public-school-detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M2 12h20"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10
+                  15.3 15.3 0 0 1-4 10
+                  15.3 15.3 0 0 1-4-10
+                  15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </span>
+            <div>
+              <span class="public-school-detail-label">Website</span>
+              <a
+                id="public-website"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit website
+              </a>
+            </div>
+          </div>
+
+        </section>
+
+        <div class="public-school-bottom">
+          <span>Presented on</span>
+          <strong>BROOKS-Campus</strong>
+        </div>
+
+      </section>
+
+      <div class="public-school-back">
+        <a href="index.html">← Back to BROOKS-Campus</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="public-school-footer">
+    © 2026 BROOKS-Campus. All rights reserved.
+  </footer>
+
+  <script type="module" src="js/pages/school.js"></script>
+</body>
+</html>
