@@ -1,0 +1,355 @@
+
+/* =========================================
+   BROOKS-Campus — Public school page
+========================================= */
+
+[hidden] {
+  display: none !important;
+}
+
+.public-school-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background, #f6f8fc);
+}
+
+.public-school-header {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-bottom: 1px solid var(--border, #e5eaf1);
+  background: #ffffff;
+}
+
+.public-school-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--secondary, #14213d);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  text-decoration: none;
+}
+
+.public-school-brand-mark {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--primary, #2457d6);
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.public-school-login {
+  padding: 10px 17px;
+  border: 1px solid var(--border, #e5eaf1);
+  border-radius: 8px;
+  color: var(--secondary, #14213d);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.public-school-login:hover {
+  background: #f6f8fc;
+}
+
+.public-school-main {
+  flex: 1;
+  padding: 55px 20px 65px;
+}
+
+.public-school-container {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.public-school-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: var(--primary, #2457d6);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.public-school-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary, #2457d6);
+}
+
+.public-school-message {
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.public-school-loading {
+  border: 1px solid #d8e5ff;
+  background: #edf3ff;
+  color: #2457d6;
+}
+
+.public-school-error {
+  border: 1px solid #ffd6d6;
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.public-school-card {
+  overflow: hidden;
+  border: 1px solid var(--border, #e5eaf1);
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 12px 40px rgba(20, 33, 61, 0.05);
+}
+
+.public-school-card-top {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 25px 34px;
+  border-bottom: 1px solid var(--border, #e5eaf1);
+  background: #ffffff;
+}
+
+.public-school-symbol {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #edf3ff;
+  color: var(--primary, #2457d6);
+}
+
+.public-school-symbol svg {
+  width: 31px;
+  height: 31px;
+}
+
+.public-school-platform-label {
+  color: var(--muted, #98a2b3);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.public-school-identity {
+  padding: 30px 34px 26px;
+}
+
+.public-school-identity h1 {
+  margin-bottom: 14px;
+  color: var(--secondary, #14213d);
+  font-size: clamp(25px, 5vw, 34px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.public-school-type {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 11px;
+  border-radius: 30px;
+  background: #edf3ff;
+  color: var(--primary, #2457d6);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.public-school-divider {
+  height: 1px;
+  margin: 0 34px;
+  background: var(--border, #e5eaf1);
+}
+
+.public-school-description-section {
+  padding: 27px 34px;
+}
+
+.public-school-description-section h2,
+.public-school-details h2 {
+  margin-bottom: 13px;
+  color: var(--secondary, #14213d);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.public-school-description-section p {
+  color: var(--text-secondary, #667085);
+  font-size: 13px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.public-school-details {
+  padding: 25px 34px 30px;
+  border-top: 1px solid var(--border, #e5eaf1);
+  background: #fbfcfe;
+}
+
+.public-school-details h2 {
+  margin-bottom: 20px;
+}
+
+.public-school-detail-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 0;
+}
+
+.public-school-detail-row + .public-school-detail-row {
+  border-top: 1px solid #edf0f5;
+}
+
+.public-school-detail-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #edf3ff;
+  color: var(--primary, #2457d6);
+}
+
+.public-school-detail-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.public-school-detail-row > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.public-school-detail-label {
+  color: var(--muted, #98a2b3);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.public-school-detail-row strong,
+.public-school-detail-row a {
+  color: var(--text, #172033);
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.public-school-detail-row a {
+  color: var(--primary, #2457d6);
+  text-decoration: none;
+}
+
+.public-school-detail-row a:hover {
+  text-decoration: underline;
+}
+
+.public-school-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 17px;
+  border-top: 1px solid var(--border, #e5eaf1);
+  color: var(--text-secondary, #667085);
+  font-size: 10px;
+}
+
+.public-school-bottom strong {
+  color: var(--secondary, #14213d);
+  font-weight: 750;
+}
+
+.public-school-back {
+  margin-top: 23px;
+}
+
+.public-school-back a {
+  color: var(--text-secondary, #667085);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.public-school-back a:hover {
+  color: var(--primary, #2457d6);
+}
+
+.public-school-footer {
+  padding: 22px 15px;
+  border-top: 1px solid var(--border, #e5eaf1);
+  background: #ffffff;
+  color: var(--text-secondary, #667085);
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .public-school-header {
+    min-height: 66px;
+    padding: 0 18px;
+  }
+
+  .public-school-brand {
+    font-size: 15px;
+  }
+
+  .public-school-main {
+    padding: 35px 14px 45px;
+  }
+
+  .public-school-card {
+    border-radius: 11px;
+  }
+
+  .public-school-card-top {
+    min-height: 95px;
+    padding: 20px;
+  }
+
+  .public-school-symbol {
+    width: 52px;
+    height: 52px;
+  }
+
+  .public-school-identity {
+    padding: 25px 20px;
+  }
+
+  .public-school-description-section {
+    padding: 23px 20px;
+  }
+
+  .public-school-details {
+    padding: 23px 20px;
+  }
+
+  .public-school-divider {
+    margin: 0 20px;
+  }
+}
