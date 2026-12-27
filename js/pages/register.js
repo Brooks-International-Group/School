@@ -44,7 +44,7 @@ form.addEventListener("submit", async (event) => {
     const { data, error } = await auth.signUp(values);
     if (error) throw error;
     // Session immédiate (confirmation par courriel désactivée) : on continue.
-    if (data.session) return go("school-setup.html");
+    if (data.session) return go(auth.homeFor([]));
     form.reset();
     select.value = values.language;
     show("notice", "ok_register");
