@@ -1,7 +1,7 @@
-import * as auth from "./auth.js";
-import { validators } from "./validators.js";
-import { t, applyLanguage } from "./language.js";
-import { byId } from "./app.js";
+import * as auth from "../auth.js";
+import { validators } from "../validators.js";
+import { t, applyLanguage } from "../language.js";
+import { byId } from "../app.js";
 
 const form = byId("forgot-password-form");
 const button = byId("recovery-button");
