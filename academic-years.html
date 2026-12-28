@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Academic Years | BROOKS-Campus</title>
+  <meta name="description" content="Manage school years and academic terms on BROOKS-Campus.">
+  <meta name="theme-color" content="#080808">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/director.css">
+  <link rel="stylesheet" href="css/pages/academic-years.css">
+</head>
+
+<body class="director-dashboard-page" data-role="director,school_admin">
+
+  <div class="director-dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="director-sidebar">
+
+      <a href="director-dashboard.html" class="director-brand">
+        <span class="director-brand-mark">B</span>
+        <span>BROOKS-Campus</span>
+      </a>
+
+      <div class="director-sidebar-label">SCHOOL MANAGEMENT</div>
+
+      <nav class="director-navigation" aria-label="School management">
+
+        <a href="school-profile.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l8-4v18"/>
+            <path d="M19 21V11l-6-4"/>
+          </svg>
+          <span>School profile</span>
+        </a>
+
+        <a href="academic-years.html" class="director-nav-link active"
+          aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M3 11h18"/>
+          </svg>
+          <span>Academic years</span>
+        </a>
+
+        <a href="classes.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M3 10h18M9 4v16"/>
+          </svg>
+          <span>Classes</span>
+        </a>
+
+        <a href="teachers.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M20 8v6M23 11h-6"/>
+          </svg>
+          <span>Teachers</span>
+        </a>
+
+        <a href="students.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Students</span>
+        </a>
+
+      </nav>
+
+      <div class="director-sidebar-bottom">
+
+        <div class="director-sidebar-account">
+          <div class="director-account-avatar">D</div>
+          <div class="director-account-info">
+            <strong>School administration</strong>
+            <span>BROOKS-Campus</span>
+          </div>
+        </div>
+
+        <button type="button" id="logout-btn" class="director-logout-button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <path d="M16 17l5-5-5-5"/>
+            <path d="M21 12H9"/>
+          </svg>
+          <span>Sign out</span>
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="director-dashboard-main">
+
+      <header class="director-dashboard-header">
+        <div>
+          <p class="director-eyebrow">SCHOOL MANAGEMENT</p>
+          <h1 class="director-dashboard-title">Academic years</h1>
+        </div>
+        <span class="academic-header-label">ACADEMIC STRUCTURE</span>
+      </header>
+
+      <section class="academic-intro">
+        <h2>Manage your academic calendar</h2>
+        <p>
+          Create school years and organize their academic terms.
+          Keep your school's academic schedule clear and up to date.
+        </p>
+      </section>
+
+      <!-- GLOBAL MESSAGES -->
+      <div
+        id="loading"
+        class="director-message director-message-loading"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        Processing academic information...
+      </div>
+
+      <div
+        id="error"
+        class="director-message director-message-error"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      ></div>
+
+      <div
+        id="notice"
+        class="academic-notice"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <!-- ACADEMIC YEARS -->
+      <section class="academic-section">
+
+        <div class="academic-section-heading">
+          <div class="academic-heading-main">
+            <div class="academic-section-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="2"/>
+                <path d="M16 3v4M8 3v4M3 11h18"/>
+              </svg>
+            </div>
+            <div>
+              <h2>School years</h2>
+              <p>Create and manage your school's academic years.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="academic-panel">
+
+          <form id="year-form" class="academic-form">
+
+            <div class="academic-form-grid">
+
+              <div class="academic-field">
+                <label for="year-name">Academic year name</label>
+                <input
+                  type="text"
+                  id="year-name"
+                  name="year_name"
+                  placeholder="2026-2027"
+                  maxlength="30"
+                  required
+                >
+              </div>
+
+              <div class="academic-field">
+                <label for="year-status">Status</label>
+                <select id="year-status" name="status" required>
+                  <option value="upcoming">Upcoming</option>
+                  <option value="active">Active</option>
+                  <option value="completed">Completed</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </div>
+
+              <div class="academic-field">
+                <label for="year-start">Start date</label>
+                <input
+                  type="date"
+                  id="year-start"
+                  name="start_date"
+                  required
+                >
+              </div>
+
+              <div class="academic-field">
+                <label for="year-end">End date</label>
+                <input
+                  type="date"
+                  id="year-end"
+                  name="end_date"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <div class="academic-form-footer">
+              <p>Enter the official dates for this school year.</p>
+              <button
+                type="submit"
+                id="year-button"
+                class="academic-submit-button"
+              >
+                Add academic year
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+
+          </form>
+
+          <div class="academic-list-heading">
+            <h3>Academic year list</h3>
+          </div>
+
+          <div id="year-list" class="academic-list"></div>
+
+          <p id="year-empty" class="academic-empty" hidden>
+            No academic years have been created yet.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- ACADEMIC TERMS -->
+      <section class="academic-section">
+
+        <div class="academic-section-heading">
+          <div class="academic-heading-main">
+            <div class="academic-section-icon academic-term-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+                <path d="m9 15 2 2 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Academic terms</h2>
+              <p>Organize semesters, trimesters or school periods.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="academic-panel">
+
+          <form id="term-form" class="academic-form">
+
+            <div class="academic-form-grid">
+
+              <div class="academic-field academic-field-full">
+                <label for="term-year">Academic year</label>
+                <select id="term-year" name="academic_year_id" required>
+                  <option value="">Select an academic year</option>
+                </select>
+              </div>
+
+              <div class="academic-field">
+                <label for="term-name">Term name</label>
+                <input
+                  type="text"
+                  id="term-name"
+                  name="term_name"
+                  placeholder="First term"
+                  maxlength="100"
+                  required
+                >
+              </div>
+
+              <div class="academic-field">
+                <label for="term-status">Status</label>
+                <select id="term-status" name="status" required>
+                  <option value="upcoming">Upcoming</option>
+                  <option value="active">Active</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+
+              <div class="academic-field">
+                <label for="term-start">Start date</label>
+                <input
+                  type="date"
+                  id="term-start"
+                  name="start_date"
+                  required
+                >
+              </div>
+
+              <div class="academic-field">
+                <label for="term-end">End date</label>
+                <input
+                  type="date"
+                  id="term-end"
+                  name="end_date"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <div class="academic-form-footer">
+              <p>Select the school year associated with this term.</p>
+              <button
+                type="submit"
+                id="term-button"
+                class="academic-submit-button"
+              >
+                Add academic term
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+
+          </form>
+
+          <div class="academic-list-heading">
+            <h3>Academic term list</h3>
+          </div>
+
+          <div id="term-list" class="academic-list"></div>
+
+          <p id="term-empty" class="academic-empty" hidden>
+            No academic terms have been created yet.
+          </p>
+
+        </div>
+      </section>
+
+      <footer class="director-dashboard-footer">
+        BROOKS-Campus · School administration
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- TEMPLATE USED BY BOTH LISTS -->
+  <template id="row-template">
+    <div class="academic-row">
+      <strong class="row-name"></strong>
+      <span class="row-dates"></span>
+      <span class="row-status"></span>
+      <button type="button" class="row-delete">Delete</button>
+    </div>
+  </template>
+
+  <script type="module" src="js/pages/academic-years.js"></script>
+</body>
+</html>
