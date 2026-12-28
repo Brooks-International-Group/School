@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+
+  <title>Teacher Dashboard | BROOKS-Campus</title>
+  <meta
+    name="description"
+    content="Manage your classes and upcoming lessons on BROOKS-Campus."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/teacher.css">
+</head>
+
+<body class="teacher-dashboard-page" data-role="teacher">
+
+  <div class="teacher-dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="teacher-sidebar">
+
+      <a href="teacher-dashboard.html" class="teacher-brand">
+        <span class="teacher-brand-mark">B</span>
+        <span>BROOKS-Campus</span>
+      </a>
+
+      <div class="teacher-sidebar-label">TEACHER SPACE</div>
+
+      <nav class="teacher-navigation" aria-label="Teacher navigation">
+
+        <a
+          href="teacher-dashboard.html"
+          class="teacher-nav-link active"
+          aria-current="page"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="teacher-classes.html" class="teacher-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M3 10h18M9 4v16"></path>
+          </svg>
+          <span>My classes</span>
+        </a>
+
+        <a href="teacher-schedule.html" class="teacher-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"></path>
+          </svg>
+          <span>Schedule</span>
+        </a>
+
+      </nav>
+
+      <div class="teacher-sidebar-bottom">
+
+        <div class="teacher-sidebar-account">
+          <div class="teacher-account-avatar">T</div>
+
+          <div class="teacher-account-info">
+            <strong>Teacher account</strong>
+            <span>BROOKS-Campus</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="teacher-logout-button"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M10 17l5-5-5-5"></path>
+            <path d="M15 12H3"></path>
+            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+          </svg>
+          <span>Sign out</span>
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="teacher-dashboard-main">
+
+      <header class="teacher-dashboard-header">
+        <div>
+          <p class="teacher-eyebrow">TEACHER SPACE</p>
+          <h1 class="teacher-dashboard-title">Dashboard</h1>
+        </div>
+
+        <span class="teacher-header-label">OVERVIEW</span>
+      </header>
+
+      <div class="teacher-dashboard-content">
+
+        <!-- Messages -->
+        <div
+          id="loading"
+          class="teacher-message teacher-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Loading your dashboard...
+        </div>
+
+        <div
+          id="error"
+          class="teacher-message teacher-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        >
+          Something went wrong. Please try again.
+        </div>
+
+        <!-- Teacher identity -->
+        <section class="teacher-welcome-section">
+          <div class="teacher-welcome-content">
+            <p class="teacher-section-label">WELCOME BACK</p>
+            <h2 id="teacher-name">Teacher</h2>
+            <p id="teacher-school-name">Your school</p>
+          </div>
+
+          <div class="teacher-welcome-decoration" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="48" stroke="currentColor"
+                stroke-width="1.5" opacity=".15"/>
+              <circle cx="60" cy="60" r="32" stroke="currentColor"
+                stroke-width="1.5" opacity=".25"/>
+              <path d="M43 61l11 11 24-25" stroke="currentColor"
+                stroke-width="5" stroke-linecap="round"
+                stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="teacher-stats-grid" aria-label="Teaching overview">
+
+          <article class="teacher-stat-card">
+            <div class="teacher-stat-top">
+              <span class="teacher-stat-label">My classes</span>
+              <span class="teacher-stat-icon teacher-icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <path d="M3 10h18M9 4v16"></path>
+                </svg>
+              </span>
+            </div>
+            <strong id="count-classes" class="teacher-stat-value">0</strong>
+            <span class="teacher-stat-description">Assigned classes</span>
+          </article>
+
+          <article class="teacher-stat-card">
+            <div class="teacher-stat-top">
+              <span class="teacher-stat-label">My subjects</span>
+              <span class="teacher-stat-icon teacher-icon-purple">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </span>
+            </div>
+            <strong id="count-subjects" class="teacher-stat-value">0</strong>
+            <span class="teacher-stat-description">Assigned subjects</span>
+          </article>
+
+          <article class="teacher-stat-card">
+            <div class="teacher-stat-top">
+              <span class="teacher-stat-label">Upcoming sessions</span>
+              <span class="teacher-stat-icon teacher-icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                  <path d="M16 3v4M8 3v4M3 11h18"></path>
+                  <path d="M12 15v3M10.5 16.5h3"></path>
+                </svg>
+              </span>
+            </div>
+            <strong id="count-sessions" class="teacher-stat-value">0</strong>
+            <span class="teacher-stat-description">Scheduled lessons</span>
+          </article>
+
+        </section>
+
+        <!-- Upcoming sessions -->
+        <section class="teacher-panel">
+
+          <div class="teacher-panel-header">
+            <div>
+              <p class="teacher-section-label">YOUR PLANNING</p>
+              <h2>Upcoming sessions</h2>
+              <p class="teacher-panel-description">
+                Keep track of your next scheduled lessons.
+              </p>
+            </div>
+
+            <a href="teacher-schedule.html" class="teacher-panel-link">
+              View schedule
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div id="upcoming-list" class="teacher-upcoming-list"></div>
+
+          <p id="upcoming-empty" class="teacher-empty-state" hidden>
+            <span class="teacher-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M16 3v4M8 3v4M3 11h18"></path>
+              </svg>
+            </span>
+            <strong>No upcoming sessions</strong>
+            <span>Your scheduled lessons will appear here.</span>
+          </p>
+
+        </section>
+
+      </div>
+
+      <footer class="teacher-dashboard-footer">
+        <span>© BROOKS-Campus</span>
+        <span>Teaching without interruption.</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Upcoming session row template -->
+  <template id="row-template">
+    <div class="academic-row">
+      <strong class="row-name"></strong>
+      <span class="row-details"></span>
+    </div>
+  </template>
+
+  <script type="module" src="js/pages/teacher-dashboard.js"></script>
+
+</body>
+</html>
