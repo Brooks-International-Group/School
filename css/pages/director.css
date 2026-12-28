@@ -837,3 +837,10 @@
     grid-template-columns: 1fr;
   }
 }
+.director-brand-logo {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
