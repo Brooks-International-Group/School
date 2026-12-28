@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+
+  <title>Schedule | BROOKS-Campus</title>
+  <meta
+    name="description"
+    content="Schedule and manage your online lessons on BROOKS-Campus."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/teacher.css">
+</head>
+
+<body class="teacher-dashboard-page" data-role="teacher">
+
+  <div class="teacher-dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="teacher-sidebar">
+
+      <a href="teacher-dashboard.html" class="teacher-brand">
+        <span class="teacher-brand-mark">B</span>
+        <span>BROOKS-Campus</span>
+      </a>
+
+      <div class="teacher-sidebar-label">TEACHER SPACE</div>
+
+      <nav class="teacher-navigation" aria-label="Teacher navigation">
+
+        <a href="teacher-dashboard.html" class="teacher-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="teacher-classes.html" class="teacher-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M3 10h18M9 4v16"></path>
+          </svg>
+          <span>My classes</span>
+        </a>
+
+        <a
+          href="teacher-schedule.html"
+          class="teacher-nav-link active"
+          aria-current="page"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"></path>
+          </svg>
+          <span>Schedule</span>
+        </a>
+
+      </nav>
+
+      <div class="teacher-sidebar-bottom">
+
+        <div class="teacher-sidebar-account">
+          <div class="teacher-account-avatar">T</div>
+
+          <div class="teacher-account-info">
+            <strong>Teacher account</strong>
+            <span>BROOKS-Campus</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="teacher-logout-button"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M10 17l5-5-5-5"></path>
+            <path d="M15 12H3"></path>
+            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+          </svg>
+          <span>Sign out</span>
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="teacher-dashboard-main">
+
+      <header class="teacher-dashboard-header">
+        <div>
+          <p class="teacher-eyebrow">TEACHER SPACE</p>
+          <h1 class="teacher-dashboard-title">Schedule</h1>
+        </div>
+
+        <span class="teacher-header-label">LESSON PLANNING</span>
+      </header>
+
+      <div class="teacher-dashboard-content">
+
+        <!-- Messages -->
+        <div
+          id="loading"
+          class="teacher-message teacher-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Loading your schedule...
+        </div>
+
+        <div
+          id="error"
+          class="teacher-message teacher-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        >
+          Something went wrong. Please try again.
+        </div>
+
+        <div
+          id="notice"
+          class="teacher-schedule-notice"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <!-- Introduction -->
+        <section class="teacher-schedule-intro">
+          <div>
+            <p class="teacher-section-label">PLAN YOUR TEACHING</p>
+            <h2>Manage your lessons</h2>
+            <p>
+              Create online class sessions and keep track of your
+              upcoming teaching activities.
+            </p>
+          </div>
+        </section>
+
+        <!-- Create session -->
+        <section class="teacher-panel teacher-session-form-panel">
+
+          <div class="teacher-panel-header">
+            <div>
+              <p class="teacher-section-label">NEW LESSON</p>
+              <h2>Schedule a session</h2>
+              <p class="teacher-panel-description">
+                Set up your next online classroom session.
+              </p>
+            </div>
+
+            <span class="teacher-session-form-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M16 3v4M8 3v4M3 11h18M12 14v5M9.5 16.5h5"></path>
+              </svg>
+            </span>
+          </div>
+
+          <form id="session-form" class="teacher-session-form">
+
+            <div class="teacher-form-group">
+              <label for="session-course">Class / subject</label>
+              <select id="session-course" name="session-course" required>
+                <option value="">Select</option>
+              </select>
+            </div>
+
+            <div class="teacher-form-group">
+              <label for="session-title">Session title</label>
+              <input
+                type="text"
+                id="session-title"
+                name="session-title"
+                maxlength="150"
+                placeholder="Enter your lesson title"
+                required
+              >
+            </div>
+
+            <div class="teacher-form-group teacher-form-group-full">
+              <label for="session-description">Description</label>
+              <textarea
+                id="session-description"
+                name="session-description"
+                rows="4"
+                placeholder="Describe what students will learn in this session..."
+              ></textarea>
+            </div>
+
+            <div class="teacher-form-row">
+
+              <div class="teacher-form-group">
+                <label for="session-start">Start date and time</label>
+                <input
+                  type="datetime-local"
+                  id="session-start"
+                  name="session-start"
+                  required
+                >
+              </div>
+
+              <div class="teacher-form-group">
+                <label for="session-duration">Duration (minutes)</label>
+                <input
+                  type="number"
+                  id="session-duration"
+                  name="session-duration"
+                  min="15"
+                  max="240"
+                  value="60"
+                  required
+                >
+                <span class="teacher-field-hint">
+                  Between 15 and 240 minutes.
+                </span>
+              </div>
+
+            </div>
+
+            <div class="teacher-form-actions">
+              <button
+                type="submit"
+                id="session-button"
+                class="teacher-session-submit"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.9" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                Schedule session
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- Session list -->
+        <section class="teacher-panel teacher-sessions-panel">
+
+          <div class="teacher-panel-header">
+            <div>
+              <p class="teacher-section-label">YOUR PLANNING</p>
+              <h2>Scheduled sessions</h2>
+              <p class="teacher-panel-description">
+                Review and manage your upcoming online lessons.
+              </p>
+            </div>
+          </div>
+
+          <div id="session-list" class="teacher-session-list"></div>
+
+          <p id="session-empty" class="teacher-empty-state" hidden>
+            <span class="teacher-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                <path d="M16 3v4M8 3v4M3 11h18"></path>
+              </svg>
+            </span>
+
+            <strong>No scheduled sessions</strong>
+
+            <span>
+              Your upcoming lessons will appear here once scheduled.
+            </span>
+          </p>
+
+        </section>
+
+      </div>
+
+      <footer class="teacher-dashboard-footer">
+        <span>© BROOKS-Campus</span>
+        <span>Teaching without interruption.</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Session row template -->
+  <template id="row-template">
+    <div class="academic-row">
+      <strong class="row-name"></strong>
+      <span class="row-details"></span>
+      <a class="row-open">Open classroom</a>
+      <button type="button" class="row-cancel">Cancel</button>
+    </div>
+  </template>
+
+  <script type="module" src="js/pages/teacher-schedule.js"></script>
+
+</body>
+</html>
