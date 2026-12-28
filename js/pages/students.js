@@ -1,0 +1,178 @@
+import { supabase } from "../supabase.js";
+import { t, applyLanguage } from "../language.js";
+import { byId, requireRole, logout } from "../app.js";
+
+let schoolId = null;
+let students = [];
+
+function show(id, key) {
+  byId("error").hidden = true;
+  byId("notice").hidden = true;
+  byId(id).textContent = t(key);
+  byId(id).hidden = false;
+}
+
+function fail(error) {
+  console.error(error);
+  const known = { class_full: "err_class_full", already_enrolled: "err_already_enrolled" };
+  show("error", known[error.message] ?? "err_generic");
+}
+
+async function read(query) {
+  const { data, error } = await query;
+  if (error) throw error;
+  return data;
+}
+
+const table = (name) => supabase.from(name).select("*").eq("school_id", schoolId);
+
+function renderList(prefix, items, name, details, question, action) {
+  const list = byId(`${prefix}-list`);
+  list.replaceChildren();
+  byId(`${prefix}-empty`).hidden = items.length > 0;
+
+  for (const item of items) {
+    const row = byId("row-template").content.firstElementChild.cloneNode(true);
+    row.querySelector(".row-name").textContent = name(item);
+    row.querySelector(".row-details").textContent = details(item);
+    const button = row.querySelector(".row-delete");
+    button.textContent = t("remove");
+    button.addEventListener("click", async () => {
+      if (!window.confirm(t(question))) return;
+      button.disabled = true;
+      const { error } = await action(item);
+      if (error) {
+        button.disabled = false;
+        return fail(error);
+      }
+      show("notice", "ok_deleted");
+      await refresh().catch(fail);
+    });
+    list.append(row);
+  }
+}
+
+function fillSelect(id, options) {
+  const select = byId(id);
+  const chosen = select.value;
+  select.replaceChildren(select.options[0]);
+  for (const [value, label] of options) select.add(new Option(label, value));
+  if (options.some(([value]) => value === chosen)) select.value = chosen;
+}
+
+function renderStudents() {
+  const search = byId("student-search").value.trim().toLowerCase();
+  renderList("student", students.filter((s) => s.name.toLowerCase().includes(search)),
+    (s) => s.name, () => "", "confirm_remove_student",
+    (s) => supabase.rpc("remove_student", { p_membership: s.id }));
+}
+
+async function refresh() {
+  const [members, years, classes, enrollments] = await Promise.all([
+    read(table("school_memberships").eq("role", "student").eq("status", "active")),
+    read(table("academic_years")), read(table("classes")),
+    read(table("student_enrollments").eq("status", "active")),
+  ]);
+  const profiles = members.length
+    ? await read(supabase.from("profiles").select("id, first_name, last_name").in("id", members.map((m) => m.user_id)))
+    : [];
+
+  students = members.map((m) => {
+    const p = profiles.find((x) => x.id === m.user_id);
+    return { id: m.id, name: `${p?.first_name ?? ""} ${p?.last_name ?? ""}`.trim() || "—" };
+  });
+  const studentName = (id) => students.find((s) => s.id === id)?.name ?? "—";
+  const classLabel = (room) =>
+    room ? `${room.name} (${years.find((y) => y.id === room.academic_year_id)?.name ?? ""})` : "—";
+
+  renderStudents();
+  renderList("enrollment", enrollments,
+    (e) => studentName(e.student_membership_id),
+    (e) => classLabel(classes.find((c) => c.id === e.class_id)),
+    "confirm_unenroll",
+    (e) => supabase.rpc("unenroll_student", { p_enrollment: e.id }));
+
+  fillSelect("enroll-student", students.map((s) => [s.id, s.name]));
+  fillSelect("enroll-class", classes.filter((c) => c.status === "active").map((c) => [c.id, classLabel(c)]));
+}
+
+async function busy(buttonId, work) {
+  const button = byId(buttonId);
+  button.disabled = true;
+  byId("loading").hidden = false;
+  byId("error").hidden = true;
+  byId("notice").hidden = true;
+  try { await work(); }
+  catch (error) { fail(error); }
+  finally {
+    button.disabled = false;
+    byId("loading").hidden = true;
+  }
+}
+
+byId("invite-student-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!schoolId) return;
+  const email = byId("student-email").value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return show("error", "err_email");
+
+  busy("invite-button", async () => {
+    byId("invite-result").hidden = true;
+    const { data, error } = await supabase.functions.invoke("invitations", {
+      body: { action: "create", schoolId, email, role: "student" },
+    });
+    if (error) {
+      console.error(error);
+      return show("error", "err_invite_send");
+    }
+    byId("invite-link").value =
+      new URL(`invite.html?token=${encodeURIComponent(data.token)}`, window.location.href).href;
+    byId("invite-result").hidden = false;
+    byId("invite-student-form").reset();
+    show("notice", "ok_link_created");
+  });
+});
+
+byId("copy-button").addEventListener("click", async () => {
+  const input = byId("invite-link");
+  try {
+    await navigator.clipboard.writeText(input.value);
+    show("notice", "ok_copied");
+  } catch {
+    input.select();
+  }
+});
+
+byId("enroll-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!schoolId) return;
+  const p_membership = byId("enroll-student").value;
+  const p_class = byId("enroll-class").value;
+  if (!p_membership || !p_class) return show("error", "err_required");
+
+  busy("enroll-button", async () => {
+    const { error } = await supabase.rpc("enroll_student", { p_membership, p_class });
+    if (error) return fail(error);
+    byId("enroll-form").reset();
+    show("notice", "ok_added");
+    await refresh();
+  });
+});
+
+byId("student-search").addEventListener("input", renderStudents);
+applyLanguage();
+byId("logout-btn").addEventListener("click", logout);
+
+try {
+  const context = await requireRole(["director", "school_admin"]);
+  const membership = context?.memberships.find((m) => ["director", "school_admin"].includes(m.role));
+  if (membership) {
+    schoolId = membership.school_id;
+    byId("loading").hidden = false;
+    await refresh();
+  }
+} catch (error) {
+  fail(error);
+} finally {
+  byId("loading").hidden = true;
+}
