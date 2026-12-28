@@ -4,14 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f8fc">
-  <meta name="description" content="Manage grade levels, classes and subjects in BROOKS-Campus.">
 
   <title>Classes | BROOKS-Campus</title>
+  <meta name="description" content="Manage grade levels, classes and subjects on BROOKS-Campus.">
+  <meta name="theme-color" content="#080808">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
 
   <link rel="stylesheet" href="css/global/reset.css">
   <link rel="stylesheet" href="css/global/variables.css">
@@ -23,95 +26,188 @@
   <link rel="stylesheet" href="css/pages/classes.css">
 </head>
 
-<body data-role="director,school_admin">
+<body class="director-dashboard-page" data-role="director,school_admin">
 
-  <div class="dashboard-layout">
+  <div class="director-dashboard-layout">
 
-    <aside class="dashboard-sidebar">
-      <a href="director-dashboard.html" class="sidebar-brand">
-        <span class="brand-name">BROOKS-Campus</span>
-        <span class="brand-label">School Management</span>
+    <!-- SIDEBAR -->
+    <aside class="director-sidebar">
+
+      <a href="director-dashboard.html" class="director-brand">
+        <span class="director-brand-mark">B</span>
+        <span>BROOKS-Campus</span>
       </a>
 
-      <nav class="sidebar-nav" aria-label="Main navigation">
-        <a href="director-dashboard.html" class="sidebar-link">
-          Dashboard
+      <div class="director-sidebar-label">SCHOOL MANAGEMENT</div>
+
+      <nav class="director-navigation" aria-label="School management">
+
+        <a href="school-profile.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l8-4v18"/>
+            <path d="M19 21V11l-6-4"/>
+          </svg>
+          <span>School profile</span>
         </a>
 
-        <a href="school-profile.html" class="sidebar-link">
-          School profile
+        <a href="academic-years.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M3 11h18"/>
+          </svg>
+          <span>Academic years</span>
         </a>
 
-        <a href="academic-years.html" class="sidebar-link">
-          Academic years
+        <a href="classes.html" class="director-nav-link active"
+          aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M3 10h18M9 4v16"/>
+          </svg>
+          <span>Classes</span>
         </a>
 
-        <a href="classes.html" class="sidebar-link active" aria-current="page">
-          Classes
+        <a href="teachers.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M20 8v6M23 11h-6"/>
+          </svg>
+          <span>Teachers</span>
         </a>
 
-        <a href="teachers.html" class="sidebar-link">
-          Teachers
+        <a href="students.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Students</span>
         </a>
 
-        <a href="students.html" class="sidebar-link">
-          Students
-        </a>
       </nav>
 
-      <div class="sidebar-footer">
-        <button type="button" class="btn btn-outline sidebar-logout" id="logout-btn">
-          Log out
+      <div class="director-sidebar-bottom">
+
+        <div class="director-sidebar-account">
+          <div class="director-account-avatar">D</div>
+          <div class="director-account-info">
+            <strong>School administration</strong>
+            <span>BROOKS-Campus</span>
+          </div>
+        </div>
+
+        <button type="button" id="logout-btn" class="director-logout-button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <path d="M16 17l5-5-5-5"/>
+            <path d="M21 12H9"/>
+          </svg>
+          <span>Sign out</span>
         </button>
+
       </div>
     </aside>
 
-    <main class="dashboard-main">
+    <!-- MAIN CONTENT -->
+    <main class="director-dashboard-main">
 
-      <header class="dashboard-header">
+      <header class="director-dashboard-header">
         <div>
-          <p class="dashboard-eyebrow">School administration</p>
-          <h1>Classes & Subjects</h1>
-          <p class="dashboard-subtitle">
-            Organize grade levels, classes and the subjects taught in your school.
-          </p>
+          <p class="director-eyebrow">SCHOOL MANAGEMENT</p>
+          <h1 class="director-dashboard-title">Classes & Subjects</h1>
         </div>
+        <span class="classes-header-label">ACADEMIC STRUCTURE</span>
       </header>
 
-      <div class="classes-content">
+      <section class="classes-intro">
+        <h2>Manage your school structure</h2>
+        <p>
+          Create grade levels, organize classes and manage subjects.
+          Connect each subject to the classes where it is taught.
+        </p>
+      </section>
 
-        <div id="loading" class="alert alert-info" hidden>
-          Loading...
-        </div>
+      <!-- GLOBAL MESSAGES -->
+      <div
+        id="loading"
+        class="director-message director-message-loading"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        Processing class information...
+      </div>
 
-        <div id="error" class="alert alert-danger" role="alert" hidden></div>
+      <div
+        id="error"
+        class="director-message director-message-error"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      ></div>
 
-        <div id="notice" class="alert alert-success" role="status" hidden></div>
+      <div
+        id="notice"
+        class="classes-notice"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
 
-        <!-- Grade levels -->
-        <section class="management-section">
-          <div class="section-heading">
+      <!-- GRADE LEVELS -->
+      <section class="classes-section">
+
+        <div class="classes-section-heading">
+          <div class="classes-heading-main">
+            <div class="classes-section-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                <path d="M8 7h8M8 11h8"/>
+              </svg>
+            </div>
             <div>
-              <span class="section-kicker">01 / Structure</span>
               <h2>Grade levels</h2>
               <p>Create and organize the academic levels of your school.</p>
             </div>
           </div>
+        </div>
 
-          <div class="management-card">
-            <form id="grade-form" class="management-form">
-              <div class="form-field">
+        <div class="classes-panel">
+
+          <form id="grade-form" class="classes-form">
+
+            <div class="classes-form-grid">
+
+              <div class="classes-field">
                 <label for="grade-name">Grade level name</label>
                 <input
                   type="text"
                   id="grade-name"
                   name="name"
                   placeholder="e.g. Grade 7"
+                  maxlength="100"
                   required
                 >
               </div>
 
-              <div class="form-field form-field-small">
+              <div class="classes-field">
                 <label for="grade-order">Display order</label>
                 <input
                   type="number"
@@ -124,62 +220,85 @@
                 >
               </div>
 
-              <button type="submit" class="btn btn-primary" id="grade-button">
-                Add grade level
-              </button>
-            </form>
-
-            <div class="list-heading">
-              <h3>Grade levels</h3>
             </div>
 
-            <div id="grade-list" class="management-list"></div>
+            <div class="classes-form-footer">
+              <p>Set the order in which grade levels appear.</p>
+              <button type="submit" id="grade-button" class="classes-submit-button">
+                Add grade level
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
 
-            <p id="grade-empty" class="empty-message" hidden>
-              No grade levels have been created yet.
-            </p>
+          </form>
+
+          <div class="classes-list-heading">
+            <h3>Grade level list</h3>
           </div>
-        </section>
 
-        <!-- Classes -->
-        <section class="management-section">
-          <div class="section-heading">
+          <div id="grade-list" class="classes-list"></div>
+
+          <p id="grade-empty" class="classes-empty" hidden>
+            No grade levels have been created yet.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- CLASSES -->
+      <section class="classes-section">
+
+        <div class="classes-section-heading">
+          <div class="classes-heading-main">
+            <div class="classes-section-icon classes-class-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <path d="M3 10h18M9 4v16"/>
+                <path d="M13 14h4M13 17h4"/>
+              </svg>
+            </div>
             <div>
-              <span class="section-kicker">02 / Organization</span>
-              <h2>Classes</h2>
+              <h2>School classes</h2>
               <p>Create classes and assign them to an academic year and grade level.</p>
             </div>
           </div>
+        </div>
 
-          <div class="management-card">
-            <form id="class-form" class="management-form management-form-grid">
+        <div class="classes-panel">
 
-              <div class="form-field">
+          <form id="class-form" class="classes-form">
+
+            <div class="classes-form-grid">
+
+              <div class="classes-field">
                 <label for="class-year">Academic year</label>
                 <select id="class-year" name="academic_year_id" required>
                   <option value="">Select</option>
                 </select>
               </div>
 
-              <div class="form-field">
+              <div class="classes-field">
                 <label for="class-grade">Grade level</label>
                 <select id="class-grade" name="grade_level_id" required>
                   <option value="">Select</option>
                 </select>
               </div>
 
-              <div class="form-field">
+              <div class="classes-field">
                 <label for="class-name">Class name</label>
                 <input
                   type="text"
                   id="class-name"
                   name="name"
                   placeholder="e.g. Grade 7 - A"
+                  maxlength="100"
                   required
                 >
               </div>
 
-              <div class="form-field">
+              <div class="classes-field">
                 <label for="class-capacity">Student capacity</label>
                 <input
                   type="number"
@@ -192,130 +311,179 @@
                 >
               </div>
 
-              <div class="form-action">
-                <button type="submit" class="btn btn-primary" id="class-button">
-                  Create class
-                </button>
-              </div>
-            </form>
-
-            <div class="list-heading">
-              <h3>School classes</h3>
             </div>
 
-            <div id="class-list" class="management-list"></div>
+            <div class="classes-form-footer">
+              <p>Choose the academic year and grade level for this class.</p>
+              <button type="submit" id="class-button" class="classes-submit-button">
+                Create class
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
 
-            <p id="class-empty" class="empty-message" hidden>
-              No classes have been created yet.
-            </p>
+          </form>
+
+          <div class="classes-list-heading">
+            <h3>Class list</h3>
           </div>
-        </section>
 
-        <!-- Subjects -->
-        <section class="management-section">
-          <div class="section-heading">
+          <div id="class-list" class="classes-list"></div>
+
+          <p id="class-empty" class="classes-empty" hidden>
+            No classes have been created yet.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- SUBJECTS -->
+      <section class="classes-section">
+
+        <div class="classes-section-heading">
+          <div class="classes-heading-main">
+            <div class="classes-section-icon classes-subject-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                <path d="M8 7h8M8 11h8M8 15h5"/>
+              </svg>
+            </div>
             <div>
-              <span class="section-kicker">03 / Curriculum</span>
               <h2>Subjects</h2>
               <p>Manage the subjects available in your school.</p>
             </div>
           </div>
+        </div>
 
-          <div class="management-card">
-            <form id="subject-form" class="management-form">
-              <div class="form-field">
+        <div class="classes-panel">
+
+          <form id="subject-form" class="classes-form">
+
+            <div class="classes-form-grid">
+
+              <div class="classes-field">
                 <label for="subject-name">Subject name</label>
                 <input
                   type="text"
                   id="subject-name"
                   name="name"
                   placeholder="e.g. Mathematics"
+                  maxlength="100"
                   required
                 >
               </div>
 
-              <div class="form-field form-field-small">
+              <div class="classes-field">
                 <label for="subject-code">Subject code</label>
                 <input
                   type="text"
                   id="subject-code"
                   name="code"
                   placeholder="e.g. MATH"
+                  maxlength="30"
                 >
               </div>
 
-              <button type="submit" class="btn btn-primary" id="subject-button">
-                Add subject
-              </button>
-            </form>
-
-            <div class="list-heading">
-              <h3>Available subjects</h3>
             </div>
 
-            <div id="subject-list" class="management-list"></div>
+            <div class="classes-form-footer">
+              <p>Use a short code to identify each subject.</p>
+              <button type="submit" id="subject-button" class="classes-submit-button">
+                Add subject
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
 
-            <p id="subject-empty" class="empty-message" hidden>
-              No subjects have been added yet.
-            </p>
+          </form>
+
+          <div class="classes-list-heading">
+            <h3>Available subjects</h3>
           </div>
-        </section>
 
-        <!-- Class subjects -->
-        <section class="management-section">
-          <div class="section-heading">
+          <div id="subject-list" class="classes-list"></div>
+
+          <p id="subject-empty" class="classes-empty" hidden>
+            No subjects have been added yet.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- SUBJECTS BY CLASS -->
+      <section class="classes-section">
+
+        <div class="classes-section-heading">
+          <div class="classes-heading-main">
+            <div class="classes-section-icon classes-link-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </div>
             <div>
-              <span class="section-kicker">04 / Class curriculum</span>
               <h2>Subjects by class</h2>
               <p>Connect subjects to the classes where they are taught.</p>
             </div>
           </div>
+        </div>
 
-          <div class="management-card">
-            <form id="link-form" class="management-form management-form-grid">
+        <div class="classes-panel">
 
-              <div class="form-field">
+          <form id="link-form" class="classes-form">
+
+            <div class="classes-form-grid">
+
+              <div class="classes-field">
                 <label for="link-class">Class</label>
                 <select id="link-class" name="class_id" required>
                   <option value="">Select</option>
                 </select>
               </div>
 
-              <div class="form-field">
+              <div class="classes-field">
                 <label for="link-subject">Subject</label>
                 <select id="link-subject" name="subject_id" required>
                   <option value="">Select</option>
                 </select>
               </div>
 
-              <div class="form-action">
-                <button type="submit" class="btn btn-primary" id="link-button">
-                  Link subject
-                </button>
-              </div>
-            </form>
-
-            <div class="list-heading">
-              <h3>Class subject assignments</h3>
             </div>
 
-            <div id="link-list" class="management-list"></div>
+            <div class="classes-form-footer">
+              <p>Select a class and the subject you want to assign.</p>
+              <button type="submit" id="link-button" class="classes-submit-button">
+                Link subject
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
 
-            <p id="link-empty" class="empty-message" hidden>
-              No subjects have been linked to classes yet.
-            </p>
+          </form>
+
+          <div class="classes-list-heading">
+            <h3>Class subject assignments</h3>
           </div>
-        </section>
 
-      </div>
+          <div id="link-list" class="classes-list"></div>
 
-      <footer class="dashboard-page-footer">
-        <p>© BROOKS-Campus. All rights reserved.</p>
+          <p id="link-empty" class="classes-empty" hidden>
+            No subjects have been linked to classes yet.
+          </p>
+
+        </div>
+      </section>
+
+      <footer class="director-dashboard-footer">
+        BROOKS-Campus · School administration
       </footer>
 
     </main>
   </div>
 
+  <!-- SHARED TEMPLATE -->
   <template id="row-template">
     <div class="academic-row">
       <strong class="row-name"></strong>
