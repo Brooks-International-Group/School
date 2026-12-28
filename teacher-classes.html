@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+
+  <title>My Classes | BROOKS-Campus</title>
+  <meta
+    name="description"
+    content="View and manage your assigned classes on BROOKS-Campus."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/teacher.css">
+</head>
+
+<body class="teacher-dashboard-page" data-role="teacher">
+
+  <div class="teacher-dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="teacher-sidebar">
+
+      <a href="teacher-dashboard.html" class="teacher-brand">
+        <span class="teacher-brand-mark">B</span>
+        <span>BROOKS-Campus</span>
+      </a>
+
+      <div class="teacher-sidebar-label">TEACHER SPACE</div>
+
+      <nav class="teacher-navigation" aria-label="Teacher navigation">
+
+        <a href="teacher-dashboard.html" class="teacher-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a
+          href="teacher-classes.html"
+          class="teacher-nav-link active"
+          aria-current="page"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M3 10h18M9 4v16"></path>
+          </svg>
+          <span>My classes</span>
+        </a>
+
+        <a href="teacher-schedule.html" class="teacher-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+            <path d="M16 3v4M8 3v4M3 11h18M8 15h2M14 15h2"></path>
+          </svg>
+          <span>Schedule</span>
+        </a>
+
+      </nav>
+
+      <div class="teacher-sidebar-bottom">
+
+        <div class="teacher-sidebar-account">
+          <div class="teacher-account-avatar">T</div>
+
+          <div class="teacher-account-info">
+            <strong>Teacher account</strong>
+            <span>BROOKS-Campus</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="teacher-logout-button"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M10 17l5-5-5-5"></path>
+            <path d="M15 12H3"></path>
+            <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"></path>
+          </svg>
+          <span>Sign out</span>
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="teacher-dashboard-main">
+
+      <header class="teacher-dashboard-header">
+        <div>
+          <p class="teacher-eyebrow">TEACHER SPACE</p>
+          <h1 class="teacher-dashboard-title">My classes</h1>
+        </div>
+
+        <span class="teacher-header-label">CLASS MANAGEMENT</span>
+      </header>
+
+      <div class="teacher-dashboard-content">
+
+        <!-- Messages -->
+        <div
+          id="loading"
+          class="teacher-message teacher-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Loading your classes...
+        </div>
+
+        <div
+          id="error"
+          class="teacher-message teacher-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        >
+          Something went wrong. Please try again.
+        </div>
+
+        <!-- Page introduction -->
+        <section class="teacher-classes-intro">
+          <div>
+            <p class="teacher-section-label">YOUR TEACHING SPACE</p>
+            <h2>Assigned classes</h2>
+            <p>
+              View your classes, explore assigned subjects and access
+              your teaching schedule.
+            </p>
+          </div>
+        </section>
+
+        <!-- Search -->
+        <section class="teacher-classes-toolbar">
+
+          <div class="teacher-search-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+
+            <input
+              type="search"
+              id="class-search"
+              name="class-search"
+              placeholder="Search by class or subject..."
+              aria-label="Search by class or subject"
+              autocomplete="off"
+            >
+          </div>
+
+        </section>
+
+        <!-- Classes list -->
+        <section class="teacher-classes-section">
+
+          <div class="teacher-classes-section-header">
+            <div>
+              <p class="teacher-section-label">CLASS OVERVIEW</p>
+              <h2>Your classes</h2>
+            </div>
+          </div>
+
+          <div id="class-list" class="teacher-classes-grid"></div>
+
+          <p id="class-empty" class="teacher-empty-state" hidden>
+            <span class="teacher-empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                <path d="M3 10h18M9 4v16"></path>
+              </svg>
+            </span>
+
+            <strong>No classes found</strong>
+
+            <span>
+              Your assigned classes will appear here.
+            </span>
+          </p>
+
+        </section>
+
+      </div>
+
+      <footer class="teacher-dashboard-footer">
+        <span>© BROOKS-Campus</span>
+        <span>Teaching without interruption.</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Class card template -->
+  <template id="class-template">
+    <article class="teacher-class-card">
+
+      <div class="teacher-class-card-top">
+        <span class="teacher-class-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M3 10h18M9 4v16"></path>
+          </svg>
+        </span>
+        <span class="teacher-class-card-label">ASSIGNED CLASS</span>
+      </div>
+
+      <h2 class="class-name"></h2>
+
+      <p class="class-details"></p>
+
+      <div class="teacher-class-subjects-heading">
+        <span>SUBJECTS</span>
+      </div>
+
+      <ul class="class-subjects"></ul>
+
+      <a class="class-schedule-link" href="teacher-schedule.html">
+        View schedule
+        <span aria-hidden="true">→</span>
+      </a>
+
+    </article>
+  </template>
+
+  <script type="module" src="js/pages/teacher-classes.js"></script>
+
+</body>
+</html>
