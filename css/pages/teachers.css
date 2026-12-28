@@ -1,0 +1,583 @@
+
+/* =========================================
+   BROOKS-Campus
+   Teachers page
+========================================= */
+
+/* =========================================
+   HEADER LABEL
+========================================= */
+
+.teachers-header-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 13px;
+  color: var(--primary);
+  background: var(--primary-light, #edf3ff);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* =========================================
+   INTRO
+========================================= */
+
+.teachers-intro {
+  margin-bottom: 30px;
+  padding: 25px 27px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.teachers-intro h2 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.teachers-intro p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.87rem;
+  line-height: 1.75;
+}
+
+/* =========================================
+   GLOBAL NOTICE
+========================================= */
+
+.teachers-notice {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  color: var(--success);
+  background: var(--success-light, #ecfdf3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.teachers-section {
+  margin-bottom: 28px;
+}
+
+.teachers-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.teachers-heading-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.teachers-section-icon {
+  display: flex;
+  flex: 0 0 46px;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  color: var(--primary);
+  background: var(--primary-light, #edf3ff);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.teachers-section-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.teachers-active-icon {
+  color: #16866a;
+  background: #eaf8f2;
+}
+
+.teachers-assignment-icon {
+  color: #7354c7;
+  background: #f3efff;
+}
+
+.teachers-section-heading h2 {
+  margin: 0 0 5px;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.teachers-section-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+/* =========================================
+   PANELS
+========================================= */
+
+.teachers-panel {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* =========================================
+   FORMS
+========================================= */
+
+.teachers-form {
+  width: 100%;
+}
+
+.teachers-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px 20px;
+}
+
+.teachers-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+}
+
+.teachers-field-full {
+  grid-column: 1 / -1;
+}
+
+.teachers-field label {
+  color: var(--text);
+  font-size: 0.79rem;
+  font-weight: 650;
+}
+
+.teachers-field input,
+.teachers-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  outline: none;
+  font-family: inherit;
+  font-size: 0.85rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.teachers-field input::placeholder {
+  color: var(--text-muted);
+}
+
+.teachers-field input:focus,
+.teachers-field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.09);
+}
+
+.teachers-field input:disabled,
+.teachers-field select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* =========================================
+   FORM FOOTER
+========================================= */
+
+.teachers-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.teachers-form-footer p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
+.teachers-submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 17px;
+  color: #fff;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.teachers-submit-button:hover {
+  background: var(--primary-hover, #1946b8);
+  border-color: var(--primary-hover, #1946b8);
+  transform: translateY(-1px);
+}
+
+.teachers-submit-button:active {
+  transform: translateY(0);
+}
+
+.teachers-submit-button span {
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.teachers-submit-button:focus-visible,
+.teachers-copy-button:focus-visible {
+  outline: 3px solid rgba(36, 87, 214, 0.2);
+  outline-offset: 3px;
+}
+
+.teachers-submit-button:disabled,
+.teachers-copy-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+/* =========================================
+   INVITATION RESULT
+========================================= */
+
+.invite-result {
+  margin-top: 23px;
+  padding: 19px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.invite-result-heading {
+  margin-bottom: 13px;
+}
+
+.invite-result-heading h3 {
+  margin: 0 0 5px;
+  color: var(--text);
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+
+.invite-result-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.77rem;
+  line-height: 1.5;
+}
+
+.invite-link-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.invite-link-group input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.8rem;
+}
+
+.teachers-copy-button {
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--primary);
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.teachers-copy-button:hover {
+  color: #fff;
+  background: var(--primary);
+}
+
+/* =========================================
+   LIST HEADINGS
+========================================= */
+
+.teachers-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 5px;
+  padding-top: 19px;
+  border-top: 1px solid var(--border);
+}
+
+.teachers-list-heading h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.83rem;
+  font-weight: 700;
+}
+
+/* =========================================
+   LISTS
+========================================= */
+
+.teachers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.teachers-empty {
+  margin: 14px 0 0;
+  padding: 22px 16px;
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* =========================================
+   SHARED ACADEMIC ROW
+========================================= */
+
+.academic-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 14px 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.academic-row:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.row-name {
+  min-width: 0;
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.row-details {
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.row-delete {
+  min-height: 34px;
+  padding: 0 12px;
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 650;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.row-delete:hover {
+  background: var(--danger-light, #fff1f0);
+  border-color: var(--danger);
+}
+
+.row-delete:focus-visible {
+  outline: 3px solid rgba(36, 87, 214, 0.15);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.director-dashboard-footer {
+  margin-top: 35px;
+}
+
+/* =========================================
+   HIDDEN
+========================================= */
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .teachers-panel {
+    padding: 21px;
+  }
+}
+
+@media (max-width: 650px) {
+  .teachers-header-label {
+    display: none;
+  }
+
+  .teachers-intro {
+    padding: 20px;
+  }
+
+  .teachers-section {
+    margin-bottom: 23px;
+  }
+
+  .teachers-panel {
+    padding: 17px;
+  }
+
+  .teachers-form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .teachers-field-full {
+    grid-column: auto;
+  }
+
+  .teachers-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .teachers-submit-button {
+    width: 100%;
+  }
+
+  .invite-link-group {
+    grid-template-columns: 1fr;
+  }
+
+  .teachers-copy-button {
+    width: 100%;
+  }
+
+  .academic-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+
+  .row-name {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .row-details {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .row-delete {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+
+@media (max-width: 400px) {
+  .teachers-heading-main {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .teachers-section-icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .teachers-section-heading h2 {
+    font-size: 0.96rem;
+  }
+
+  .teachers-section-heading p {
+    font-size: 0.75rem;
+  }
+
+  .teachers-panel {
+    padding: 14px;
+  }
+
+  .academic-row {
+    padding: 10px;
+  }
+
+  .row-delete {
+    padding: 0 9px;
+  }
+}
