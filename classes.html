@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="Manage grade levels, classes and subjects in BROOKS-Campus.">
+
+  <title>Classes | BROOKS-Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/director.css">
+  <link rel="stylesheet" href="css/pages/classes.css">
+</head>
+
+<body data-role="director,school_admin">
+
+  <div class="dashboard-layout">
+
+    <aside class="dashboard-sidebar">
+      <a href="director-dashboard.html" class="sidebar-brand">
+        <span class="brand-name">BROOKS-Campus</span>
+        <span class="brand-label">School Management</span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a href="director-dashboard.html" class="sidebar-link">
+          Dashboard
+        </a>
+
+        <a href="school-profile.html" class="sidebar-link">
+          School profile
+        </a>
+
+        <a href="academic-years.html" class="sidebar-link">
+          Academic years
+        </a>
+
+        <a href="classes.html" class="sidebar-link active" aria-current="page">
+          Classes
+        </a>
+
+        <a href="teachers.html" class="sidebar-link">
+          Teachers
+        </a>
+
+        <a href="students.html" class="sidebar-link">
+          Students
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-outline sidebar-logout" id="logout-btn">
+          Log out
+        </button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+
+      <header class="dashboard-header">
+        <div>
+          <p class="dashboard-eyebrow">School administration</p>
+          <h1>Classes & Subjects</h1>
+          <p class="dashboard-subtitle">
+            Organize grade levels, classes and the subjects taught in your school.
+          </p>
+        </div>
+      </header>
+
+      <div class="classes-content">
+
+        <div id="loading" class="alert alert-info" hidden>
+          Loading...
+        </div>
+
+        <div id="error" class="alert alert-danger" role="alert" hidden></div>
+
+        <div id="notice" class="alert alert-success" role="status" hidden></div>
+
+        <!-- Grade levels -->
+        <section class="management-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">01 / Structure</span>
+              <h2>Grade levels</h2>
+              <p>Create and organize the academic levels of your school.</p>
+            </div>
+          </div>
+
+          <div class="management-card">
+            <form id="grade-form" class="management-form">
+              <div class="form-field">
+                <label for="grade-name">Grade level name</label>
+                <input
+                  type="text"
+                  id="grade-name"
+                  name="name"
+                  placeholder="e.g. Grade 7"
+                  required
+                >
+              </div>
+
+              <div class="form-field form-field-small">
+                <label for="grade-order">Display order</label>
+                <input
+                  type="number"
+                  id="grade-order"
+                  name="sort_order"
+                  min="0"
+                  step="1"
+                  placeholder="1"
+                  required
+                >
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="grade-button">
+                Add grade level
+              </button>
+            </form>
+
+            <div class="list-heading">
+              <h3>Grade levels</h3>
+            </div>
+
+            <div id="grade-list" class="management-list"></div>
+
+            <p id="grade-empty" class="empty-message" hidden>
+              No grade levels have been created yet.
+            </p>
+          </div>
+        </section>
+
+        <!-- Classes -->
+        <section class="management-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">02 / Organization</span>
+              <h2>Classes</h2>
+              <p>Create classes and assign them to an academic year and grade level.</p>
+            </div>
+          </div>
+
+          <div class="management-card">
+            <form id="class-form" class="management-form management-form-grid">
+
+              <div class="form-field">
+                <label for="class-year">Academic year</label>
+                <select id="class-year" name="academic_year_id" required>
+                  <option value="">Select</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="class-grade">Grade level</label>
+                <select id="class-grade" name="grade_level_id" required>
+                  <option value="">Select</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="class-name">Class name</label>
+                <input
+                  type="text"
+                  id="class-name"
+                  name="name"
+                  placeholder="e.g. Grade 7 - A"
+                  required
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="class-capacity">Student capacity</label>
+                <input
+                  type="number"
+                  id="class-capacity"
+                  name="capacity"
+                  min="1"
+                  step="1"
+                  placeholder="30"
+                  required
+                >
+              </div>
+
+              <div class="form-action">
+                <button type="submit" class="btn btn-primary" id="class-button">
+                  Create class
+                </button>
+              </div>
+            </form>
+
+            <div class="list-heading">
+              <h3>School classes</h3>
+            </div>
+
+            <div id="class-list" class="management-list"></div>
+
+            <p id="class-empty" class="empty-message" hidden>
+              No classes have been created yet.
+            </p>
+          </div>
+        </section>
+
+        <!-- Subjects -->
+        <section class="management-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">03 / Curriculum</span>
+              <h2>Subjects</h2>
+              <p>Manage the subjects available in your school.</p>
+            </div>
+          </div>
+
+          <div class="management-card">
+            <form id="subject-form" class="management-form">
+              <div class="form-field">
+                <label for="subject-name">Subject name</label>
+                <input
+                  type="text"
+                  id="subject-name"
+                  name="name"
+                  placeholder="e.g. Mathematics"
+                  required
+                >
+              </div>
+
+              <div class="form-field form-field-small">
+                <label for="subject-code">Subject code</label>
+                <input
+                  type="text"
+                  id="subject-code"
+                  name="code"
+                  placeholder="e.g. MATH"
+                >
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="subject-button">
+                Add subject
+              </button>
+            </form>
+
+            <div class="list-heading">
+              <h3>Available subjects</h3>
+            </div>
+
+            <div id="subject-list" class="management-list"></div>
+
+            <p id="subject-empty" class="empty-message" hidden>
+              No subjects have been added yet.
+            </p>
+          </div>
+        </section>
+
+        <!-- Class subjects -->
+        <section class="management-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">04 / Class curriculum</span>
+              <h2>Subjects by class</h2>
+              <p>Connect subjects to the classes where they are taught.</p>
+            </div>
+          </div>
+
+          <div class="management-card">
+            <form id="link-form" class="management-form management-form-grid">
+
+              <div class="form-field">
+                <label for="link-class">Class</label>
+                <select id="link-class" name="class_id" required>
+                  <option value="">Select</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="link-subject">Subject</label>
+                <select id="link-subject" name="subject_id" required>
+                  <option value="">Select</option>
+                </select>
+              </div>
+
+              <div class="form-action">
+                <button type="submit" class="btn btn-primary" id="link-button">
+                  Link subject
+                </button>
+              </div>
+            </form>
+
+            <div class="list-heading">
+              <h3>Class subject assignments</h3>
+            </div>
+
+            <div id="link-list" class="management-list"></div>
+
+            <p id="link-empty" class="empty-message" hidden>
+              No subjects have been linked to classes yet.
+            </p>
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="dashboard-page-footer">
+        <p>© BROOKS-Campus. All rights reserved.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <template id="row-template">
+    <div class="academic-row">
+      <strong class="row-name"></strong>
+      <span class="row-details"></span>
+      <button type="button" class="row-delete">Delete</button>
+    </div>
+  </template>
+
+  <script type="module" src="js/pages/classes.js"></script>
+</body>
+</html>
