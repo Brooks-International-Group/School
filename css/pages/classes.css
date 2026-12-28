@@ -1,0 +1,378 @@
+
+/* =========================================
+   BROOKS-Campus — Classes page
+========================================= */
+
+.classes-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.dashboard-header {
+  margin-bottom: 30px;
+}
+
+.dashboard-eyebrow {
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.dashboard-header h1 {
+  margin-bottom: 8px;
+  color: var(--text);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.dashboard-subtitle {
+  max-width: 650px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* Sections */
+
+.management-section {
+  margin-bottom: 30px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.section-kicker {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 1.3rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* Management cards */
+
+.management-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Forms */
+
+.management-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(150px, 0.55fr) auto;
+  align-items: end;
+  gap: 16px;
+}
+
+.management-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-field label {
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md, 9px);
+  outline: none;
+  font: inherit;
+  font-size: 0.88rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-field input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light, rgba(36, 87, 214, 0.1));
+}
+
+.form-field input:disabled,
+.form-field select:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.management-form > .btn {
+  min-height: 46px;
+  white-space: nowrap;
+}
+
+.form-action {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.form-action .btn {
+  min-height: 46px;
+  min-width: 150px;
+}
+
+/* List headings */
+
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.list-heading h3 {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Shared list container */
+
+.management-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.empty-message {
+  margin: 14px 0 0;
+  padding: 20px;
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md, 9px);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Shared row template */
+
+.academic-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 12px 15px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 9px);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.academic-row:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.row-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.row-details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.row-delete {
+  min-height: 34px;
+  padding: 0 12px;
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm, 7px);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.row-delete:hover {
+  background: var(--danger-light, #fff1f0);
+  border-color: var(--danger);
+}
+
+.row-delete:focus-visible {
+  outline: 3px solid var(--primary-light);
+  outline-offset: 2px;
+}
+
+/* Feedback messages */
+
+.classes-content [hidden] {
+  display: none !important;
+}
+
+.classes-content #loading,
+.classes-content #error,
+.classes-content #notice {
+  margin-bottom: 18px;
+}
+
+/* Footer */
+
+.dashboard-page-footer {
+  margin-top: 30px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.dashboard-page-footer p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .management-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .management-form > .btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .classes-content {
+    padding-bottom: 24px;
+  }
+
+  .dashboard-header {
+    margin-bottom: 24px;
+  }
+
+  .management-section {
+    margin-bottom: 24px;
+  }
+
+  .management-card {
+    padding: 17px;
+  }
+
+  .management-form,
+  .management-form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .management-form > .btn {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .form-action {
+    grid-column: auto;
+  }
+
+  .form-action .btn {
+    width: 100%;
+  }
+
+  .academic-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+
+  .row-name {
+    grid-column: 1;
+  }
+
+  .row-details {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .row-delete {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .section-heading h2 {
+    font-size: 1.15rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .management-card {
+    padding: 13px;
+  }
+
+  .academic-row {
+    padding: 11px;
+  }
+
+  .row-delete {
+    padding: 0 9px;
+  }
+}
