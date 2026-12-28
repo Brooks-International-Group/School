@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage students and class enrollments on BROOKS-Campus.">
+  <meta name="theme-color" content="#f6f8fc">
+
+  <title>Students | BROOKS-Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/director.css">
+  <link rel="stylesheet" href="css/pages/students.css">
+</head>
+
+<body class="director-dashboard-page" data-role="director,school_admin">
+
+  <div class="director-dashboard-layout">
+
+    <aside class="director-sidebar">
+
+      <div class="director-sidebar-top">
+        <a href="director-dashboard.html" class="director-brand">
+          <span class="director-brand-mark">B</span>
+          <span>BROOKS-Campus</span>
+        </a>
+
+        <div class="director-sidebar-label">SCHOOL MANAGEMENT</div>
+
+        <nav class="director-navigation" aria-label="School management">
+
+          <a href="school-profile.html" class="director-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="M3 21h18"></path>
+              <path d="M5 21V7l8-4v18"></path>
+              <path d="M19 21V11l-6-4"></path>
+            </svg>
+            <span>School profile</span>
+          </a>
+
+          <a href="academic-years.html" class="director-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+              <path d="M16 3v4M8 3v4M3 11h18"></path>
+            </svg>
+            <span>Academic years</span>
+          </a>
+
+          <a href="classes.html" class="director-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M3 10h18M9 4v16"></path>
+            </svg>
+            <span>Classes &amp; Subjects</span>
+          </a>
+
+          <a href="teachers.html" class="director-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M20 8v6M23 11h-6"></path>
+            </svg>
+            <span>Teachers</span>
+          </a>
+
+          <a href="students.html" class="director-nav-link active"
+             aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Students</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <div class="director-sidebar-bottom">
+
+        <div class="director-sidebar-account">
+          <div class="director-account-avatar">D</div>
+
+          <div class="director-account-info">
+            <strong>School administration</strong>
+            <span>BROOKS-Campus</span>
+          </div>
+        </div>
+
+        <button type="button" id="logout-btn" class="director-logout-button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <path d="M16 17l5-5-5-5"></path>
+            <path d="M21 12H9"></path>
+          </svg>
+          <span>Sign out</span>
+        </button>
+
+      </div>
+    </aside>
+
+    <main class="director-dashboard-main">
+
+      <header class="director-dashboard-header">
+        <div>
+          <p class="director-eyebrow">SCHOOL MANAGEMENT</p>
+          <h1 class="director-dashboard-title">Students</h1>
+        </div>
+
+        <span class="students-header-label">STUDENT MANAGEMENT</span>
+      </header>
+
+      <div class="students-intro">
+        <p>
+          Manage student invitations, active students and class enrollments
+          across your school.
+        </p>
+      </div>
+
+      <div id="loading"
+           class="director-message director-message-loading"
+           role="status" aria-live="polite" hidden>
+        Loading student information...
+      </div>
+
+      <div id="error"
+           class="director-message director-message-error"
+           role="alert" aria-live="assertive" hidden>
+      </div>
+
+      <div id="notice"
+           class="students-notice"
+           role="status" aria-live="polite" hidden>
+      </div>
+
+      <!-- INVITE STUDENT -->
+      <section class="students-section">
+
+        <div class="students-section-heading">
+          <div class="students-section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M19 8v6M22 11h-6"></path>
+            </svg>
+          </div>
+
+          <div>
+            <h2>Invite a student</h2>
+            <p>Create an invitation for a new student account.</p>
+          </div>
+        </div>
+
+        <div class="students-panel">
+
+          <form id="invite-student-form" class="students-form">
+
+            <div class="students-field">
+              <label for="student-email">Student email address</label>
+              <input
+                type="email"
+                id="student-email"
+                name="student-email"
+                placeholder="student@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <button type="submit" id="invite-button" class="btn btn-primary">
+              Create invitation
+            </button>
+
+          </form>
+
+          <p class="students-helper">
+            Create an invitation link and send it yourself.
+          </p>
+
+          <div id="invite-result" class="students-invite-result" hidden>
+
+            <div class="students-result-heading">
+              <strong>Invitation link created</strong>
+              <span>Share this link with the student.</span>
+            </div>
+
+            <div class="students-link-group">
+              <input
+                type="text"
+                id="invite-link"
+                name="invite-link"
+                readonly
+                aria-label="Student invitation link"
+              >
+
+              <button type="button" id="copy-button" class="btn btn-secondary">
+                Copy link
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ACTIVE STUDENTS -->
+      <section class="students-section">
+
+        <div class="students-section-heading">
+          <div class="students-section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+
+          <div>
+            <h2>Active students</h2>
+            <p>View and manage students who belong to your school.</p>
+          </div>
+        </div>
+
+        <div class="students-panel">
+
+          <div class="students-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+
+            <input
+              type="search"
+              id="student-search"
+              name="student-search"
+              placeholder="Search students..."
+              aria-label="Search active students"
+            >
+          </div>
+
+          <div id="student-list" class="students-list"></div>
+
+          <p id="student-empty" class="students-empty" hidden>
+            No active students found.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- CLASS ENROLLMENT -->
+      <section class="students-section">
+
+        <div class="students-section-heading">
+          <div class="students-section-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M3 10h18M9 4v16"></path>
+            </svg>
+          </div>
+
+          <div>
+            <h2>Class enrollment</h2>
+            <p>Assign active students to their respective classes.</p>
+          </div>
+        </div>
+
+        <div class="students-panel">
+
+          <form id="enroll-form" class="students-form students-enroll-form">
+
+            <div class="students-field">
+              <label for="enroll-student">Select student</label>
+              <select id="enroll-student" name="enroll-student" required>
+                <option value="">Select</option>
+              </select>
+            </div>
+
+            <div class="students-field">
+              <label for="enroll-class">Select class</label>
+              <select id="enroll-class" name="enroll-class" required>
+                <option value="">Select</option>
+              </select>
+            </div>
+
+            <button type="submit" id="enroll-button" class="btn btn-primary">
+              Enroll student
+            </button>
+
+          </form>
+
+          <div class="students-list-heading">
+            <h3>Current enrollments</h3>
+          </div>
+
+          <div id="enrollment-list" class="students-list"></div>
+
+          <p id="enrollment-empty" class="students-empty" hidden>
+            No class enrollments found.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- SHARED ROW TEMPLATE -->
+      <template id="row-template">
+        <div class="academic-row">
+          <strong class="row-name"></strong>
+          <span class="row-details"></span>
+          <button type="button" class="row-delete">Remove</button>
+        </div>
+      </template>
+
+      <footer class="director-dashboard-footer">
+        <span>© BROOKS-Campus</span>
+        <span>School management platform</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script type="module" src="js/pages/students.js"></script>
+</body>
+</html>
