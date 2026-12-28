@@ -1020,3 +1020,351 @@
     font-size: 16px;
   }
 }
+
+/* =========================================
+   TEACHER SCHEDULE PAGE
+========================================= */
+
+.teacher-schedule-intro {
+  margin-bottom: 25px;
+}
+
+.teacher-schedule-intro h2 {
+  margin: 0 0 9px;
+  color: #172033;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.teacher-schedule-intro > div > p:last-child {
+  max-width: 620px;
+  margin: 0;
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   NOTICE
+========================================= */
+
+.teacher-schedule-notice {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  border: 1px solid #b8e4ca;
+  border-radius: 9px;
+  background: #edfaf2;
+  color: #167647;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   SESSION FORM PANEL
+========================================= */
+
+.teacher-session-form-panel {
+  margin-top: 0;
+  margin-bottom: 26px;
+}
+
+.teacher-session-form-panel .teacher-panel-header {
+  align-items: center;
+}
+
+.teacher-session-form-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #edf3ff;
+  color: #2457d6;
+}
+
+.teacher-session-form-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* =========================================
+   FORM LAYOUT
+========================================= */
+
+.teacher-session-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 23px;
+}
+
+.teacher-form-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.teacher-form-group label {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.teacher-form-group input,
+.teacher-form-group select,
+.teacher-form-group textarea {
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 13px;
+  border: 1px solid #d4dce8;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #172033;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teacher-form-group textarea {
+  min-height: 105px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.teacher-form-group input::placeholder,
+.teacher-form-group textarea::placeholder {
+  color: #98a2b3;
+}
+
+.teacher-form-group input:focus,
+.teacher-form-group select:focus,
+.teacher-form-group textarea:focus {
+  border-color: #2457d6;
+  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.1);
+}
+
+.teacher-form-group select {
+  cursor: pointer;
+}
+
+.teacher-form-group-full {
+  width: 100%;
+}
+
+.teacher-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.teacher-field-hint {
+  color: #98a2b3;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   FORM BUTTON
+========================================= */
+
+.teacher-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 5px;
+}
+
+.teacher-session-submit {
+  min-height: 45px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  border: 1px solid #2457d6;
+  border-radius: 8px;
+  background: #2457d6;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.teacher-session-submit svg {
+  width: 17px;
+  height: 17px;
+}
+
+.teacher-session-submit:hover {
+  transform: translateY(-1px);
+  background: #1946b8;
+}
+
+.teacher-session-submit:focus-visible {
+  outline: 3px solid rgba(36, 87, 214, 0.25);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SCHEDULED SESSIONS
+========================================= */
+
+.teacher-sessions-panel {
+  margin-top: 0;
+}
+
+.teacher-session-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Session row */
+
+.teacher-session-list .academic-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 1.3fr) minmax(130px, 1fr) auto auto;
+  align-items: center;
+  gap: 15px;
+  min-height: 75px;
+  padding: 15px 4px;
+}
+
+.teacher-session-list .row-name {
+  color: #172033;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.teacher-session-list .row-details {
+  color: #667085;
+  font-size: 11px;
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* Open classroom link */
+
+.teacher-session-list .row-open {
+  min-height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid #dce7fb;
+  border-radius: 7px;
+  background: #f2f6ff;
+  color: #2457d6;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.teacher-session-list .row-open:hover {
+  border-color: #2457d6;
+  background: #e7efff;
+}
+
+/* Cancel button */
+
+.teacher-session-list .row-cancel {
+  min-height: 35px;
+  padding: 0 12px;
+  border: 1px solid #f2caca;
+  border-radius: 7px;
+  background: #fff6f5;
+  color: #c73535;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.teacher-session-list .row-cancel:hover {
+  border-color: #d92d20;
+  background: #ffeceb;
+}
+
+.teacher-session-list .row-cancel:focus-visible,
+.teacher-session-list .row-open:focus-visible {
+  outline: 3px solid rgba(36, 87, 214, 0.2);
+  outline-offset: 2px;
+}
+
+/* Empty state */
+
+.teacher-sessions-panel .teacher-empty-state {
+  margin-top: 10px;
+  border: 1px dashed #d4dce8;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .teacher-session-list .academic-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .teacher-session-list .row-open,
+  .teacher-session-list .row-cancel {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 768px) {
+  .teacher-schedule-intro h2 {
+    font-size: 20px;
+  }
+
+  .teacher-session-form-panel,
+  .teacher-sessions-panel {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 520px) {
+  .teacher-form-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .teacher-form-actions {
+    justify-content: stretch;
+  }
+
+  .teacher-session-submit {
+    width: 100%;
+  }
+
+  .teacher-session-list .academic-row {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 17px 3px;
+  }
+
+  .teacher-session-list .row-open,
+  .teacher-session-list .row-cancel {
+    width: 100%;
+    min-height: 40px;
+  }
+
+  .teacher-session-form-panel .teacher-panel-header {
+    align-items: flex-start;
+  }
+}
