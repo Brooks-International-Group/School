@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Teachers | BROOKS-Campus</title>
+  <meta name="description" content="Invite teachers and manage teaching assignments on BROOKS-Campus.">
+  <meta name="theme-color" content="#080808">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/director.css">
+  <link rel="stylesheet" href="css/pages/teachers.css">
+</head>
+
+<body class="director-dashboard-page" data-role="director,school_admin">
+
+  <div class="director-dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="director-sidebar">
+
+      <a href="director-dashboard.html" class="director-brand">
+        <span class="director-brand-mark">B</span>
+        <span>BROOKS-Campus</span>
+      </a>
+
+      <div class="director-sidebar-label">SCHOOL MANAGEMENT</div>
+
+      <nav class="director-navigation" aria-label="School management">
+
+        <a href="school-profile.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l8-4v18"/>
+            <path d="M19 21V11l-6-4"/>
+          </svg>
+          <span>School profile</span>
+        </a>
+
+        <a href="academic-years.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M3 11h18"/>
+          </svg>
+          <span>Academic years</span>
+        </a>
+
+        <a href="classes.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M3 10h18M9 4v16"/>
+          </svg>
+          <span>Classes</span>
+        </a>
+
+        <a href="teachers.html" class="director-nav-link active"
+          aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M20 8v6M23 11h-6"/>
+          </svg>
+          <span>Teachers</span>
+        </a>
+
+        <a href="students.html" class="director-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>Students</span>
+        </a>
+
+      </nav>
+
+      <div class="director-sidebar-bottom">
+
+        <div class="director-sidebar-account">
+          <div class="director-account-avatar">D</div>
+          <div class="director-account-info">
+            <strong>School administration</strong>
+            <span>BROOKS-Campus</span>
+          </div>
+        </div>
+
+        <button type="button" id="logout-btn" class="director-logout-button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <path d="M16 17l5-5-5-5"/>
+            <path d="M21 12H9"/>
+          </svg>
+          <span>Sign out</span>
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="director-dashboard-main">
+
+      <header class="director-dashboard-header">
+        <div>
+          <p class="director-eyebrow">SCHOOL MANAGEMENT</p>
+          <h1 class="director-dashboard-title">Teachers</h1>
+        </div>
+        <span class="teachers-header-label">STAFF MANAGEMENT</span>
+      </header>
+
+      <section class="teachers-intro">
+        <h2>Manage your teaching team</h2>
+        <p>
+          Invite teachers to your school, manage active staff members
+          and assign subjects to your teaching team.
+        </p>
+      </section>
+
+      <!-- GLOBAL MESSAGES -->
+      <div
+        id="loading"
+        class="director-message director-message-loading"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        Processing teacher information...
+      </div>
+
+      <div
+        id="error"
+        class="director-message director-message-error"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      ></div>
+
+      <div
+        id="notice"
+        class="teachers-notice"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <!-- INVITE TEACHER -->
+      <section class="teachers-section">
+
+        <div class="teachers-section-heading">
+          <div class="teachers-heading-main">
+            <div class="teachers-section-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M19 8v6M22 11h-6"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Invite a teacher</h2>
+              <p>Send an invitation to a teacher using their email address.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="teachers-panel">
+
+          <form id="invite-teacher-form" class="teachers-form">
+
+            <div class="teachers-form-grid">
+              <div class="teachers-field teachers-field-full">
+                <label for="teacher-email">Teacher email address</label>
+                <input
+                  type="email"
+                  id="teacher-email"
+                  name="email"
+                  placeholder="teacher@example.com"
+                  autocomplete="email"
+                  maxlength="254"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="teachers-form-footer">
+              <p>The teacher will receive an invitation to join your school.</p>
+              <button
+                type="submit"
+                id="invite-button"
+                class="teachers-submit-button"
+              >
+                Send invitation
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+
+          </form>
+
+          <div id="invite-result" class="invite-result" hidden>
+
+            <div class="invite-result-heading">
+              <h3>Invitation link</h3>
+              <p>Share this link with the invited teacher.</p>
+            </div>
+
+            <div class="invite-link-group">
+              <input
+                type="text"
+                id="invite-link"
+                name="invite_link"
+                readonly
+                aria-label="Teacher invitation link"
+              >
+
+              <button
+                type="button"
+                id="copy-button"
+                class="teachers-copy-button"
+              >
+                Copy link
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ACTIVE TEACHERS -->
+      <section class="teachers-section">
+
+        <div class="teachers-section-heading">
+          <div class="teachers-heading-main">
+            <div class="teachers-section-icon teachers-active-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="m16 11 2 2 4-4"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Active teachers</h2>
+              <p>View the teachers currently registered in your school.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="teachers-panel">
+
+          <div class="teachers-list-heading">
+            <h3>Teacher list</h3>
+          </div>
+
+          <div id="teacher-list" class="teachers-list"></div>
+
+          <p id="teacher-empty" class="teachers-empty" hidden>
+            No active teachers have been added yet.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- TEACHER ASSIGNMENTS -->
+      <section class="teachers-section">
+
+        <div class="teachers-section-heading">
+          <div class="teachers-heading-main">
+            <div class="teachers-section-icon teachers-assignment-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>
+                <path d="M8 7h8M8 11h5"/>
+              </svg>
+            </div>
+            <div>
+              <h2>Teaching assignments</h2>
+              <p>Assign subjects to teachers in your school.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="teachers-panel">
+
+          <form id="assign-form" class="teachers-form">
+
+            <div class="teachers-form-grid">
+
+              <div class="teachers-field">
+                <label for="assign-teacher">Teacher</label>
+                <select id="assign-teacher" name="teacher_id" required>
+                  <option value="">Select</option>
+                </select>
+              </div>
+
+              <div class="teachers-field">
+                <label for="assign-subject">Subject</label>
+                <select id="assign-subject" name="subject_id" required>
+                  <option value="">Select</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="teachers-form-footer">
+              <p>Select a teacher and the subject they will teach.</p>
+              <button
+                type="submit"
+                id="assign-button"
+                class="teachers-submit-button"
+              >
+                Assign subject
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+
+          </form>
+
+          <div class="teachers-list-heading">
+            <h3>Current assignments</h3>
+          </div>
+
+          <div id="assignment-list" class="teachers-list"></div>
+
+          <p id="assignment-empty" class="teachers-empty" hidden>
+            No teaching assignments have been created yet.
+          </p>
+
+        </div>
+      </section>
+
+      <footer class="director-dashboard-footer">
+        BROOKS-Campus · School administration
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- SHARED TEMPLATE -->
+  <template id="row-template">
+    <div class="academic-row">
+      <strong class="row-name"></strong>
+      <span class="row-details"></span>
+      <button type="button" class="row-delete">Remove</button>
+    </div>
+  </template>
+
+  <script type="module" src="js/pages/teachers.js"></script>
+</body>
+</html>
