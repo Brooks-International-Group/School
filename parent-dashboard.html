@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Parent Dashboard | BROOKS-Campus</title>
+  <meta name="description" content="Manage your child's learning access and school connections on BROOKS-Campus.">
+  <meta name="theme-color" content="#14213d">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/parent.css">
+</head>
+
+<body class="parent-dashboard-page" data-role="parent">
+
+  <div class="parent-dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="parent-sidebar">
+
+      <a href="parent-dashboard.html" class="parent-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus"
+          class="parent-brand-logo"
+        >
+        <span>BROOKS-Campus</span>
+      </a>
+
+      <div class="parent-sidebar-label">PARENT SPACE</div>
+
+      <nav class="parent-navigation" aria-label="Parent navigation">
+
+        <a
+          href="parent-dashboard.html"
+          class="parent-nav-link active"
+          aria-current="page"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="parent-link.html" class="parent-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <span>Link a child</span>
+        </a>
+
+        <a href="parent-consent.html" class="parent-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Consent</span>
+        </a>
+
+      </nav>
+
+      <div class="parent-sidebar-bottom">
+
+        <div class="parent-sidebar-account">
+          <div class="parent-account-avatar">P</div>
+          <div class="parent-account-info">
+            <strong>Parent account</strong>
+            <span>BROOKS-Campus</span>
+          </div>
+        </div>
+
+        <button type="button" id="logout-btn" class="parent-logout-button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <path d="M16 17l5-5-5-5"/>
+            <path d="M21 12H9"/>
+          </svg>
+          <span>Sign out</span>
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="parent-dashboard-main">
+
+      <header class="parent-dashboard-header">
+        <div>
+          <p class="parent-eyebrow">PARENT SPACE</p>
+          <h1 class="parent-dashboard-title">Dashboard</h1>
+        </div>
+
+        <span class="parent-header-label">FAMILY OVERVIEW</span>
+      </header>
+
+      <div class="parent-dashboard-content">
+
+        <!-- INTRO -->
+        <section class="parent-welcome-section">
+          <div>
+            <p class="parent-welcome-label">WELCOME BACK</p>
+            <h2 id="parent-name">Your family dashboard</h2>
+            <p class="parent-welcome-description">
+              Stay connected with your child's school and manage their
+              access to online learning.
+            </p>
+          </div>
+
+          <div class="parent-welcome-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M20 8v6M23 11h-6"/>
+            </svg>
+          </div>
+        </section>
+
+        <!-- MESSAGES -->
+        <div
+          id="loading"
+          class="parent-message parent-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Loading your family information...
+        </div>
+
+        <div
+          id="error"
+          class="parent-message parent-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        ></div>
+
+        <!-- CHILDREN -->
+        <section class="parent-children-section">
+
+          <div class="parent-section-heading">
+            <div>
+              <p class="parent-section-eyebrow">FAMILY MANAGEMENT</p>
+              <h2>Linked children</h2>
+              <p>
+                View your linked children, their school information
+                and their access and consent status.
+              </p>
+            </div>
+
+            <a href="parent-link.html" class="parent-add-child-link">
+              <span aria-hidden="true">+</span>
+              Link a child
+            </a>
+          </div>
+
+          <div id="child-list" class="parent-children-grid"></div>
+
+          <div id="child-empty" class="parent-empty-state" hidden>
+            <div class="parent-empty-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M19 8v6M22 11h-6"/>
+              </svg>
+            </div>
+
+            <h3>No children linked yet</h3>
+
+            <p>
+              Link your child's account to view their school information
+              and manage parental consent.
+            </p>
+
+            <a href="parent-link.html" class="parent-empty-link">
+              Link your first child
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+        </section>
+
+        <footer class="parent-dashboard-footer">
+          BROOKS-Campus · Parent space
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- CHILD CARD TEMPLATE -->
+  <template id="child-template">
+    <article class="parent-child-card">
+
+      <div class="parent-child-card-top">
+        <div class="parent-child-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+          </svg>
+        </div>
+
+        <span class="parent-child-card-label">STUDENT</span>
+      </div>
+
+      <h3 class="child-name"></h3>
+      <p class="child-school"></p>
+      <p class="child-class"></p>
+      <p class="child-link-status"></p>
+      <p class="child-consent-status"></p>
+
+      <a class="child-consent-link" href="parent-consent.html">
+        Manage consent
+        <span aria-hidden="true">→</span>
+      </a>
+
+    </article>
+  </template>
+
+  <script type="module" src="js/pages/parent-dashboard.js"></script>
+</body>
+</html>
