@@ -1683,3 +1683,435 @@
     flex-direction: column;
   }
 }
+
+/* =====================================================
+   BROOKS-CAMPUS — PARENTS PAGE
+   Complete content styling enhancement
+===================================================== */
+
+/* Main page */
+
+.director-dashboard-main {
+  min-width: 0;
+  flex: 1;
+  padding: 38px 42px;
+  background: #f5f7fb;
+}
+
+.director-dashboard-header {
+  width: 100%;
+  margin-bottom: 34px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e5eaf1;
+}
+
+.director-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #2457d6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.director-dashboard-title {
+  margin: 0;
+  color: #14213d;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.parents-subtitle {
+  max-width: 600px;
+  margin-top: 9px;
+  color: #778398;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Content container */
+
+.parents-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding-bottom: 35px;
+}
+
+/* Section structure */
+
+.parents-section {
+  width: 100%;
+  margin: 0;
+}
+
+.parents-section-heading {
+  margin-bottom: 15px;
+}
+
+.parents-section-heading h2 {
+  margin: 5px 0 7px;
+  color: #14213d;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.parents-section-heading p {
+  margin: 0;
+  color: #8490a3;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.parents-section-label {
+  display: inline-block;
+  color: #2457d6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+/* Main white cards */
+
+.parents-panel {
+  width: 100%;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e7ebf2;
+  border-radius: 14px;
+  box-shadow: 0 5px 22px rgba(20, 33, 61, 0.035);
+}
+
+/* Invitation form */
+
+.parents-invite-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 18px;
+}
+
+.parents-invite-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  margin: 0;
+}
+
+.parents-invite-form label,
+.parents-invite-result > label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.parents-invite-form input,
+.parents-copy-group input {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  color: #172033;
+  background: #ffffff;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.parents-invite-form input::placeholder {
+  color: #a5adba;
+}
+
+.parents-invite-form input:focus,
+.parents-copy-group input:focus {
+  border-color: #2457d6;
+  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.1);
+}
+
+/* Create invitation button */
+
+.parents-invite-form #invite-button {
+  min-width: 175px;
+  height: 48px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 9px;
+  color: #ffffff;
+  background: #2457d6;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.parents-invite-form #invite-button:hover {
+  background: #1946b8;
+  transform: translateY(-1px);
+}
+
+/* Helper text */
+
+.parents-invite-help {
+  margin-top: 15px;
+  color: #8a95a6;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Invitation result */
+
+.parents-invite-result {
+  margin-top: 23px;
+  padding-top: 21px;
+  border-top: 1px solid #edf0f5;
+}
+
+.parents-invite-result > label {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.parents-copy-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 11px;
+}
+
+.parents-copy-group input {
+  background: #f8faff;
+}
+
+.parents-copy-group #copy-button {
+  min-width: 115px;
+  height: 48px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Request and verified lists */
+
+.parents-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* List cards */
+
+.parents-list .academic-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(120px, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 78px;
+  padding: 17px 20px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  box-shadow: 0 3px 12px rgba(20, 33, 61, 0.025);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.parents-list .academic-row:hover {
+  border-color: #cbd8f4;
+  box-shadow: 0 5px 18px rgba(20, 33, 61, 0.05);
+}
+
+.parents-list .row-name {
+  min-width: 0;
+  color: #172033;
+  font-size: 13px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.parents-list .row-details {
+  min-width: 0;
+  color: #8490a3;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Approve */
+
+.parents-list .row-approve {
+  min-height: 37px;
+  padding: 0 17px;
+  color: #ffffff;
+  background: #2457d6;
+  border: 1px solid #2457d6;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.parents-list .row-approve:hover {
+  background: #1946b8;
+  border-color: #1946b8;
+}
+
+/* Reject */
+
+.parents-list .row-reject {
+  min-height: 37px;
+  padding: 0 17px;
+  color: #c34450;
+  background: #fff5f5;
+  border: 1px solid #f1d9dc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.parents-list .row-reject:hover {
+  background: #ffe9eb;
+  border-color: #e9c1c6;
+}
+
+/* Empty states */
+
+.parents-empty {
+  width: 100%;
+  padding: 32px 20px;
+  color: #8792a4;
+  background: #ffffff;
+  border: 1px dashed #d8e0eb;
+  border-radius: 11px;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* Loading and notifications */
+
+#loading,
+#error,
+#notice {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 13px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+/* Footer */
+
+.director-dashboard-footer {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid #e5eaf1;
+}
+
+.director-dashboard-footer p {
+  color: #98a2b3;
+  font-size: 11px;
+}
+
+/* Hidden elements */
+
+[hidden] {
+  display: none !important;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1100px) {
+  .director-dashboard-main {
+    padding: 30px 25px;
+  }
+
+  .parents-list .academic-row {
+    grid-template-columns: minmax(120px, 1fr) minmax(110px, 1fr) auto auto;
+    gap: 10px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 850px) {
+  .parents-list .academic-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .parents-list .row-name,
+  .parents-list .row-details {
+    grid-column: 1 / -1;
+  }
+
+  .parents-list .row-approve,
+  .parents-list .row-reject {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .director-dashboard-main {
+    padding: 25px 18px;
+  }
+
+  .director-dashboard-title {
+    font-size: 27px;
+  }
+
+  .parents-content {
+    gap: 25px;
+  }
+
+  .parents-panel {
+    padding: 21px;
+  }
+
+  .parents-invite-form {
+    grid-template-columns: 1fr;
+  }
+
+  .parents-invite-form #invite-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .director-dashboard-main {
+    padding: 20px 14px;
+  }
+
+  .director-dashboard-title {
+    font-size: 24px;
+  }
+
+  .parents-panel {
+    padding: 17px;
+  }
+
+  .parents-copy-group {
+    grid-template-columns: 1fr;
+  }
+
+  .parents-copy-group #copy-button {
+    width: 100%;
+  }
+
+  .parents-list .academic-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
