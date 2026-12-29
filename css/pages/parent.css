@@ -712,3 +712,291 @@
     padding-left: 12px;
   }
 }
+
+/* =========================================
+   PARENTS PAGE
+========================================= */
+
+.parents-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 0 40px;
+}
+
+.parents-subtitle {
+  margin-top: 8px;
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Sections */
+
+.parents-section {
+  margin-bottom: 34px;
+}
+
+.parents-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.parents-section-heading h2 {
+  margin: 5px 0 4px;
+  color: #172033;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.parents-section-heading p {
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.parents-section-label {
+  color: #2457d6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+/* Panels */
+
+.parents-panel {
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(20, 33, 61, 0.04);
+}
+
+.parents-invite-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.parents-invite-form .form-group {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.parents-invite-form label,
+.parents-invite-result label {
+  display: block;
+  margin-bottom: 8px;
+  color: #172033;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.parents-invite-form input,
+.parents-invite-result input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  color: #172033;
+  background: #ffffff;
+  border: 1px solid #d4dce8;
+  border-radius: 8px;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.parents-invite-form input:focus,
+.parents-invite-result input:focus {
+  border-color: #2457d6;
+  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.1);
+}
+
+.parents-invite-form button {
+  min-height: 46px;
+  white-space: nowrap;
+}
+
+.parents-invite-help {
+  margin-top: 13px;
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Invitation result */
+
+.parents-invite-result {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #e5eaf1;
+}
+
+.parents-copy-group {
+  display: flex;
+  gap: 10px;
+}
+
+.parents-copy-group input {
+  flex: 1;
+  min-width: 0;
+  background: #f6f8fc;
+}
+
+.parents-copy-group button {
+  white-space: nowrap;
+}
+
+/* Lists */
+
+.parents-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Academic rows */
+
+.parents-list .academic-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  padding: 17px 19px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 11px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.parents-list .academic-row:hover {
+  border-color: #cbd8f4;
+  box-shadow: 0 4px 14px rgba(20, 33, 61, 0.05);
+}
+
+.parents-list .row-name {
+  flex: 1 1 180px;
+  min-width: 0;
+  color: #172033;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.parents-list .row-details {
+  flex: 1 1 160px;
+  min-width: 0;
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.parents-list .row-approve,
+.parents-list .row-reject {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.parents-list .row-approve {
+  color: #ffffff;
+  background: #2457d6;
+}
+
+.parents-list .row-approve:hover {
+  background: #1946b8;
+}
+
+.parents-list .row-reject {
+  color: #c03939;
+  background: #fff5f5;
+  border-color: #f4d4d4;
+}
+
+.parents-list .row-reject:hover {
+  background: #ffe8e8;
+}
+
+/* Empty states */
+
+.parents-empty {
+  padding: 25px 20px;
+  color: #667085;
+  background: #ffffff;
+  border: 1px dashed #d4dce8;
+  border-radius: 11px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* Hidden elements */
+
+[hidden] {
+  display: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .parents-content {
+    padding-top: 5px;
+  }
+
+  .parents-panel {
+    padding: 19px;
+  }
+
+  .parents-invite-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .parents-invite-form .form-group {
+    width: 100%;
+  }
+
+  .parents-invite-form button {
+    width: 100%;
+  }
+
+  .parents-list .academic-row {
+    align-items: flex-start;
+  }
+
+  .parents-list .row-name,
+  .parents-list .row-details {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .parents-panel {
+    padding: 16px;
+  }
+
+  .parents-copy-group {
+    flex-direction: column;
+  }
+
+  .parents-copy-group button {
+    width: 100%;
+  }
+
+  .parents-list .row-approve,
+  .parents-list .row-reject {
+    flex: 1;
+  }
+}
