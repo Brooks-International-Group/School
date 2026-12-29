@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage parent invitations and parent-child links at your school.">
+  <meta name="theme-color" content="#14213d">
+
+  <title>Parents | BROOKS-Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/director.css">
+  <link rel="stylesheet" href="css/pages/parents.css">
+</head>
+
+<body class="director-dashboard-page" data-role="director,school_admin">
+
+  <div class="director-dashboard-layout">
+
+    <aside class="director-sidebar">
+
+      <a href="director-dashboard.html" class="director-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus"
+          class="director-brand-logo"
+        >
+      </a>
+
+      <span class="director-sidebar-label">SCHOOL MANAGEMENT</span>
+
+      <nav class="director-navigation">
+
+        <a href="director-dashboard.html" class="director-nav-link">
+          <span>Dashboard</span>
+        </a>
+
+        <a href="school-profile.html" class="director-nav-link">
+          <span>School profile</span>
+        </a>
+
+        <a href="academic-years.html" class="director-nav-link">
+          <span>Academic years</span>
+        </a>
+
+        <a href="classes.html" class="director-nav-link">
+          <span>Classes</span>
+        </a>
+
+        <a href="teachers.html" class="director-nav-link">
+          <span>Teachers</span>
+        </a>
+
+        <a href="students.html" class="director-nav-link">
+          <span>Students</span>
+        </a>
+
+        <a href="parents.html" class="director-nav-link active" aria-current="page">
+          <span>Parents</span>
+        </a>
+
+      </nav>
+
+      <div class="director-sidebar-bottom">
+        <div class="director-sidebar-account">
+          <div class="director-account-avatar">D</div>
+          <div class="director-account-info">
+            <span>School administrator</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="director-logout-button"
+        >
+          Log out
+        </button>
+      </div>
+
+    </aside>
+
+    <main class="director-dashboard-main">
+
+      <header class="director-dashboard-header">
+        <div>
+          <span class="director-eyebrow">SCHOOL MANAGEMENT</span>
+          <h1 class="director-dashboard-title">Parents</h1>
+          <p class="parents-subtitle">
+            Manage parent invitations and verify parent-child connections.
+          </p>
+        </div>
+      </header>
+
+      <section class="parents-content">
+
+        <div
+          id="loading"
+          class="director-message director-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Loading...
+        </div>
+
+        <div
+          id="error"
+          class="director-message director-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        ></div>
+
+        <div
+          id="notice"
+          class="director-message director-message-notice"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <!-- Invite a parent -->
+        <section class="parents-section">
+
+          <div class="parents-section-heading">
+            <div>
+              <span class="parents-section-label">PARENT ACCESS</span>
+              <h2>Invite a parent</h2>
+              <p>Create an invitation for a parent to join your school.</p>
+            </div>
+          </div>
+
+          <div class="parents-panel">
+
+            <form id="invite-parent-form" class="parents-invite-form">
+
+              <div class="form-group">
+                <label for="parent-email">Parent email address</label>
+
+                <input
+                  type="email"
+                  id="parent-email"
+                  name="parent-email"
+                  placeholder="parent@example.com"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+
+              <button
+                type="submit"
+                id="invite-button"
+                class="btn btn-primary"
+              >
+                Create invitation
+              </button>
+
+            </form>
+
+            <p class="parents-invite-help">
+              Create an invitation link and send it yourself.
+            </p>
+
+            <div id="invite-result" class="parents-invite-result" hidden>
+
+              <label for="invite-link">Invitation link</label>
+
+              <div class="parents-copy-group">
+
+                <input
+                  type="text"
+                  id="invite-link"
+                  readonly
+                  aria-label="Invitation link"
+                >
+
+                <button
+                  type="button"
+                  id="copy-button"
+                  class="btn btn-secondary"
+                >
+                  Copy link
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Pending requests -->
+        <section class="parents-section">
+
+          <div class="parents-section-heading">
+            <div>
+              <span class="parents-section-label">REVIEW REQUIRED</span>
+              <h2>Pending requests</h2>
+              <p>Review requests to connect parents with students.</p>
+            </div>
+          </div>
+
+          <div id="request-list" class="parents-list"></div>
+
+          <p id="request-empty" class="parents-empty" hidden>
+            There are no pending requests.
+          </p>
+
+        </section>
+
+        <!-- Verified links -->
+        <section class="parents-section">
+
+          <div class="parents-section-heading">
+            <div>
+              <span class="parents-section-label">APPROVED CONNECTIONS</span>
+              <h2>Verified links</h2>
+              <p>Parent-child connections approved by your school.</p>
+            </div>
+          </div>
+
+          <div id="link-list" class="parents-list"></div>
+
+          <p id="link-empty" class="parents-empty" hidden>
+            No verified parent-child links yet.
+          </p>
+
+        </section>
+
+      </section>
+
+      <template id="row-template">
+        <div class="academic-row">
+          <strong class="row-name"></strong>
+          <span class="row-details"></span>
+          <button type="button" class="row-approve">Approve</button>
+          <button type="button" class="row-reject">Reject</button>
+        </div>
+      </template>
+
+      <footer class="director-dashboard-footer">
+        <p>© 2026 BROOKS-Campus. All rights reserved.</p>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/pages/parents.js"></script>
+
+</body>
+</html>
