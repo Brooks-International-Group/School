@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Live Classroom | BROOKS-Campus</title>
+  <meta name="description" content="Teacher live classroom on BROOKS-Campus.">
+  <meta name="theme-color" content="#14213d">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/teacher.css">
+  <link rel="stylesheet" href="css/pages/classroom.css">
+</head>
+
+<body class="teacher-dashboard-page" data-role="teacher">
+
+  <div class="teacher-dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="teacher-sidebar">
+
+      <a href="teacher-dashboard.html" class="teacher-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus"
+          class="teacher-brand-logo"
+        >
+        <span>BROOKS-Campus</span>
+      </a>
+
+      <div class="teacher-sidebar-label">TEACHING SPACE</div>
+
+      <nav class="teacher-navigation" aria-label="Teacher navigation">
+
+        <a href="teacher-dashboard.html" class="teacher-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="teacher-classes.html" class="teacher-nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M3 10h18M9 4v16"/>
+          </svg>
+          <span>My classes</span>
+        </a>
+
+        <a href="teacher-schedule.html" class="teacher-nav-link active"
+          aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2"/>
+            <path d="M16 3v4M8 3v4M3 11h18"/>
+          </svg>
+          <span>Schedule</span>
+        </a>
+
+      </nav>
+
+      <div class="teacher-sidebar-bottom">
+
+        <div class="teacher-sidebar-account">
+          <div class="teacher-account-avatar">T</div>
+          <div class="teacher-account-info">
+            <strong>Teacher account</strong>
+            <span>BROOKS-Campus</span>
+          </div>
+        </div>
+
+        <button type="button" id="logout-btn" class="teacher-logout-button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <path d="M16 17l5-5-5-5"/>
+            <path d="M21 12H9"/>
+          </svg>
+          <span>Sign out</span>
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="teacher-dashboard-main">
+
+      <header class="teacher-dashboard-header classroom-header">
+        <div>
+          <p class="teacher-eyebrow">TEACHING SPACE</p>
+          <h1 class="teacher-dashboard-title">Live classroom</h1>
+        </div>
+
+        <span class="classroom-header-label">LIVE SESSION</span>
+      </header>
+
+      <div class="classroom-content">
+
+        <!-- BACK LINK -->
+        <a href="teacher-schedule.html" class="classroom-back-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+            <path d="M20 12H9"/>
+          </svg>
+          <span>Back to schedule</span>
+        </a>
+
+        <!-- SESSION HEADER -->
+        <section class="classroom-session-header">
+          <div class="classroom-session-heading">
+            <span class="classroom-live-indicator">
+              <span></span>
+              LIVE CLASSROOM
+            </span>
+
+            <h2 id="session-title">Your classroom</h2>
+
+            <p>
+              Start your classroom and manage your audio, camera and screen.
+            </p>
+          </div>
+
+          <div class="classroom-session-status">
+            <span class="classroom-status-dot"></span>
+            <span id="connection-status">Not connected</span>
+          </div>
+        </section>
+
+        <!-- MESSAGES -->
+        <div
+          id="loading"
+          class="classroom-message classroom-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Preparing your classroom...
+        </div>
+
+        <div
+          id="error"
+          class="classroom-message classroom-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        ></div>
+
+        <!-- VIDEO STAGE -->
+        <section class="classroom-stage-section">
+
+          <div class="classroom-stage-heading">
+            <div>
+              <h2>Classroom stage</h2>
+              <p>Your video and screen preview will appear here.</p>
+            </div>
+
+            <span class="classroom-stage-label">TEACHER VIEW</span>
+          </div>
+
+          <div id="video-stage" class="classroom-video-stage">
+
+            <div class="classroom-stage-placeholder">
+              <div class="classroom-placeholder-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="1.7" stroke-linecap="round"
+                  stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="6" width="13" height="12" rx="2"/>
+                  <path d="m16 10 5-3v10l-5-3"/>
+                </svg>
+              </div>
+
+              <h3>Your classroom is ready</h3>
+              <p>
+                Join the session to activate your classroom.
+              </p>
+            </div>
+
+            <video
+              id="local-video"
+              autoplay
+              muted
+              playsinline
+            ></video>
+
+            <div class="classroom-video-label">
+              <span class="classroom-video-dot"></span>
+              You
+            </div>
+
+          </div>
+
+          <!-- SCREEN PREVIEW -->
+          <div
+            id="screen-preview"
+            class="classroom-screen-preview"
+            hidden
+          >
+            <div class="classroom-screen-preview-heading">
+              <span>Screen sharing preview</span>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- CLASSROOM CONTROLS -->
+        <section class="classroom-controls-panel">
+
+          <div class="classroom-controls-heading">
+            <div>
+              <h2>Classroom controls</h2>
+              <p>Manage your live teaching session.</p>
+            </div>
+          </div>
+
+          <div class="classroom-controls">
+
+            <button
+              type="button"
+              id="join-button"
+              class="classroom-control-button classroom-join-button"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m8 5 12 7-12 7V5Z"/>
+              </svg>
+              <span>Join classroom</span>
+            </button>
+
+            <button
+              type="button"
+              id="mic-button"
+              class="classroom-control-button"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="12" rx="3"/>
+                <path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>
+              </svg>
+              <span>Microphone</span>
+            </button>
+
+            <button
+              type="button"
+              id="camera-button"
+              class="classroom-control-button"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="6" width="13" height="12" rx="2"/>
+                <path d="m16 10 5-3v10l-5-3"/>
+              </svg>
+              <span>Camera</span>
+            </button>
+
+            <button
+              type="button"
+              id="screen-button"
+              class="classroom-control-button"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="14" rx="2"/>
+                <path d="M8 21h8M12 17v4"/>
+              </svg>
+              <span>Share screen</span>
+            </button>
+
+            <button
+              type="button"
+              id="leave-button"
+              class="classroom-control-button classroom-leave-button"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 17l5-5-5-5"/>
+                <path d="M15 12H3"/>
+                <path d="M21 3v18"/>
+              </svg>
+              <span>Leave classroom</span>
+            </button>
+
+          </div>
+
+          <div class="classroom-controls-footer">
+            <div class="classroom-viewers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M20 8v6M23 11h-6"/>
+              </svg>
+
+              <p id="viewer-count">0 participants</p>
+            </div>
+
+            <span class="classroom-security-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+              Secure classroom
+            </span>
+          </div>
+
+        </section>
+
+        <footer class="teacher-dashboard-footer">
+          BROOKS-Campus · Teaching space
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="js/pages/teacher-classroom.js"></script>
+</body>
+</html>
