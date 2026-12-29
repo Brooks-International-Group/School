@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage parental consent for online classes on BROOKS-Campus.">
+  <meta name="theme-color" content="#14213d">
+
+  <title>Parental Consent | BROOKS-Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/parent.css">
+</head>
+
+<body class="parent-dashboard-page" data-role="parent">
+
+  <div class="parent-dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="parent-sidebar">
+
+      <a href="parent-dashboard.html" class="parent-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus"
+          class="parent-brand-logo"
+        >
+      </a>
+
+      <div class="parent-sidebar-section">
+        <span class="parent-sidebar-label">PARENT PORTAL</span>
+
+        <nav class="parent-navigation">
+
+          <a href="parent-dashboard.html" class="parent-nav-link">
+            <span>Dashboard</span>
+          </a>
+
+          <a href="parent-link.html" class="parent-nav-link">
+            <span>Link a child</span>
+          </a>
+
+          <a href="parent-consent.html" class="parent-nav-link active" aria-current="page">
+            <span>Consent</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <div class="parent-sidebar-bottom">
+
+        <div class="parent-sidebar-account">
+          <div class="parent-account-avatar">P</div>
+          <div class="parent-account-info">
+            <span class="parent-account-label">Parent account</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="parent-logout-button"
+        >
+          Log out
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="parent-dashboard-main">
+
+      <header class="parent-dashboard-header">
+        <div>
+          <span class="parent-dashboard-eyebrow">FAMILY MANAGEMENT</span>
+          <h1 class="parent-dashboard-title">Parental consent</h1>
+          <p class="parent-dashboard-subtitle">
+            Review and manage permission for your child's online classes.
+          </p>
+        </div>
+      </header>
+
+      <section class="parent-consent-content">
+
+        <!-- Messages -->
+        <div
+          id="loading"
+          class="parent-message parent-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Loading...
+        </div>
+
+        <div
+          id="error"
+          class="parent-message parent-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        ></div>
+
+        <div
+          id="notice"
+          class="parent-message parent-message-notice"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <!-- Child selection -->
+        <section class="parent-consent-card">
+
+          <div class="parent-consent-heading">
+            <span class="parent-consent-label">STUDENT SELECTION</span>
+            <h2>Select your child</h2>
+            <p>Choose a verified child to manage their online class consent.</p>
+          </div>
+
+          <div class="parent-consent-select-group">
+            <label for="consent-child">Your child</label>
+
+            <select id="consent-child">
+              <option value="">Select a child</option>
+            </select>
+          </div>
+
+          <p id="consent-empty" class="parent-consent-empty" hidden>
+            No verified child yet.
+          </p>
+
+        </section>
+
+        <!-- Consent panel -->
+        <section id="consent-panel" class="parent-consent-card" hidden>
+
+          <div class="parent-consent-heading">
+            <span class="parent-consent-label">PERMISSION MANAGEMENT</span>
+            <h2>Online classes consent</h2>
+          </div>
+
+          <div class="parent-consent-current">
+            <span class="parent-consent-current-label">CURRENT STATUS</span>
+            <p id="consent-current"></p>
+          </div>
+
+          <div id="consent-text" class="parent-consent-text">
+            <h3>What you are agreeing to</h3>
+
+            <p>
+              Your child will be able to attend live online classes organized
+              by their school through BROOKS-Campus.
+            </p>
+
+            <p>
+              Your child's first and last name may be visible to the teacher
+              and other authorized participants during these classes.
+            </p>
+
+            <p>
+              Live classes are not recorded by BROOKS-Campus.
+            </p>
+
+            <p>
+              You may withdraw your consent at any time. Withdrawing consent
+              may affect your child's ability to access online classes.
+            </p>
+          </div>
+
+          <div class="parent-consent-confirmation">
+
+            <label for="consent-check" class="parent-consent-checkbox-label">
+              <input
+                type="checkbox"
+                id="consent-check"
+              >
+              <span>
+                I am the parent or legal guardian and I have read this text.
+              </span>
+            </label>
+
+          </div>
+
+          <div class="parent-consent-actions">
+
+            <button
+              type="button"
+              id="grant-button"
+              class="parent-consent-button parent-consent-grant"
+            >
+              Grant consent
+            </button>
+
+            <button
+              type="button"
+              id="deny-button"
+              class="parent-consent-button parent-consent-deny"
+            >
+              Deny consent
+            </button>
+
+            <button
+              type="button"
+              id="withdraw-button"
+              class="parent-consent-button parent-consent-withdraw"
+            >
+              Withdraw consent
+            </button>
+
+          </div>
+
+        </section>
+
+        <!-- History -->
+        <section class="parent-consent-history-section">
+
+          <div class="parent-consent-heading">
+            <span class="parent-consent-label">RECORDS</span>
+            <h2>Consent history</h2>
+            <p>
+              Review previous consent decisions and status changes.
+            </p>
+          </div>
+
+          <div id="history-list" class="parent-consent-history-list"></div>
+
+          <p id="history-empty" class="parent-consent-empty" hidden>
+            No consent history available.
+          </p>
+
+        </section>
+
+      </section>
+
+      <template id="history-template">
+        <div class="academic-row">
+          <strong class="row-name"></strong>
+          <span class="row-details"></span>
+        </div>
+      </template>
+
+      <footer class="parent-dashboard-footer">
+        <p>© 2026 BROOKS-Campus. All rights reserved.</p>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/pages/parent-consent.js"></script>
+
+</body>
+</html>
