@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Connect your child to your BROOKS-Campus parent account.">
+  <meta name="theme-color" content="#14213d">
+
+  <title>Link a Child | BROOKS-Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/parent.css">
+</head>
+
+<body class="parent-dashboard-page" data-role="parent">
+
+  <div class="parent-dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="parent-sidebar">
+
+      <a href="parent-dashboard.html" class="parent-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus"
+          class="parent-brand-logo"
+        >
+      </a>
+
+      <div class="parent-sidebar-section">
+        <span class="parent-sidebar-label">PARENT PORTAL</span>
+
+        <nav class="parent-navigation">
+
+          <a href="parent-dashboard.html" class="parent-nav-link">
+            <span>Dashboard</span>
+          </a>
+
+          <a href="parent-link.html" class="parent-nav-link active" aria-current="page">
+            <span>Link a child</span>
+          </a>
+
+          <a href="parent-consent.html" class="parent-nav-link">
+            <span>Consent</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <div class="parent-sidebar-bottom">
+        <div class="parent-sidebar-account">
+          <div class="parent-account-avatar">P</div>
+          <div class="parent-account-info">
+            <span class="parent-account-label">Parent account</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="parent-logout-button"
+        >
+          Log out
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="parent-dashboard-main">
+
+      <header class="parent-dashboard-header">
+        <div>
+          <span class="parent-dashboard-eyebrow">FAMILY MANAGEMENT</span>
+          <h1 class="parent-dashboard-title">Link a child</h1>
+          <p class="parent-dashboard-subtitle">
+            Connect your parent account to your child's school profile.
+          </p>
+        </div>
+      </header>
+
+      <section class="parent-link-content">
+
+        <div id="loading" class="parent-message parent-message-loading" role="status" aria-live="polite" hidden>
+          Loading...
+        </div>
+
+        <div id="error" class="parent-message parent-message-error" role="alert" aria-live="assertive" hidden>
+        </div>
+
+        <div id="notice" class="parent-message parent-message-notice" role="status" aria-live="polite" hidden>
+        </div>
+
+        <div class="parent-link-card">
+
+          <div class="parent-link-card-header">
+            <div class="parent-link-icon" aria-hidden="true">
+              <span>+</span>
+            </div>
+
+            <div>
+              <h2>Connect your child</h2>
+              <p>
+                Enter the email address associated with your child's school account.
+              </p>
+            </div>
+          </div>
+
+          <form id="link-form" class="parent-link-form">
+
+            <div class="form-group">
+              <label for="child-email">Child's email address</label>
+              <input
+                type="email"
+                id="child-email"
+                name="child-email"
+                placeholder="student@example.com"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="relationship">Your relationship to the child</label>
+
+              <select id="relationship" name="relationship" required>
+                <option value="">Select relationship</option>
+                <option value="mother">Mother</option>
+                <option value="father">Father</option>
+                <option value="guardian">Guardian</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <p class="parent-link-disclaimer">
+              The school will check your request before you can see your child's information.
+            </p>
+
+            <button
+              type="submit"
+              id="link-button"
+              class="btn btn-primary parent-link-submit"
+            >
+              Send link request
+            </button>
+
+          </form>
+
+        </div>
+
+      </section>
+
+      <footer class="parent-dashboard-footer">
+        <p>© 2026 BROOKS-Campus. All rights reserved.</p>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/pages/parent-link.js"></script>
+
+</body>
+</html>
