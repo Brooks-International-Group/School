@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student dashboard on BROOKS-Campus.">
+  <meta name="theme-color" content="#14213d">
+
+  <title>Student Dashboard | BROOKS-Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/teacher.css">
+  <link rel="stylesheet" href="css/pages/student.css">
+</head>
+
+<body class="student-dashboard-page" data-role="student">
+
+  <div class="student-dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="student-sidebar">
+
+      <a href="student-dashboard.html" class="student-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus"
+          class="student-brand-logo"
+        >
+      </a>
+
+      <div class="student-sidebar-section">
+
+        <span class="student-sidebar-label">STUDENT PORTAL</span>
+
+        <nav class="student-navigation">
+
+          <a
+            href="student-dashboard.html"
+            class="student-nav-link active"
+            aria-current="page"
+          >
+            <span>Dashboard</span>
+          </a>
+
+          <a
+            href="student-enrollment.html"
+            class="student-nav-link"
+          >
+            <span>Enrollment</span>
+          </a>
+
+        </nav>
+
+      </div>
+
+      <div class="student-sidebar-bottom">
+
+        <div class="student-sidebar-account">
+          <div class="student-account-avatar">S</div>
+
+          <div class="student-account-info">
+            <span class="student-account-label">Student account</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="student-logout-button"
+        >
+          Log out
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="student-dashboard-main">
+
+      <header class="student-dashboard-header">
+
+        <div>
+          <span class="student-dashboard-eyebrow">
+            STUDENT PORTAL
+          </span>
+
+          <h1 class="student-dashboard-title">
+            My Dashboard
+          </h1>
+
+          <p class="student-dashboard-subtitle">
+            Welcome to your learning space.
+          </p>
+        </div>
+
+      </header>
+
+      <section class="student-dashboard-content">
+
+        <!-- Loading -->
+        <div
+          id="loading"
+          class="student-message student-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Loading your dashboard...
+        </div>
+
+        <!-- Error -->
+        <div
+          id="error"
+          class="student-message student-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        ></div>
+
+        <!-- Student information -->
+        <section class="student-welcome-card">
+
+          <div class="student-welcome-content">
+
+            <div class="student-welcome-icon" aria-hidden="true">
+              S
+            </div>
+
+            <div class="student-welcome-info">
+
+              <span class="student-card-eyebrow">
+                YOUR PROFILE
+              </span>
+
+              <h2 id="student-name">
+                Student
+              </h2>
+
+              <p id="student-school-name">
+                School information
+              </p>
+
+              <p id="student-class-name">
+                Class information
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Parental consent warning -->
+        <div
+          id="consent-warning"
+          class="student-consent-warning"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <div class="student-warning-icon" aria-hidden="true">
+            !
+          </div>
+
+          <p>
+            A parent or guardian must give consent before you can join live classes.
+          </p>
+
+        </div>
+
+        <!-- Upcoming classes -->
+        <section class="student-upcoming-section">
+
+          <div class="student-section-header">
+
+            <div>
+              <span class="student-section-eyebrow">
+                YOUR LEARNING
+              </span>
+
+              <h2>Upcoming classes</h2>
+
+              <p>
+                View your scheduled online classes.
+              </p>
+            </div>
+
+          </div>
+
+          <div
+            id="upcoming-list"
+            class="student-upcoming-list"
+          ></div>
+
+          <p
+            id="upcoming-empty"
+            class="student-empty"
+            hidden
+          >
+            No upcoming classes at the moment.
+          </p>
+
+        </section>
+
+      </section>
+
+      <footer class="student-dashboard-footer">
+        <p>© 2026 BROOKS-Campus. All rights reserved.</p>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- Upcoming class template -->
+  <template id="row-template">
+
+    <div class="academic-row">
+
+      <strong class="row-name"></strong>
+
+      <span class="row-details"></span>
+
+      <a class="row-join" href="#">
+        Join class
+      </a>
+
+    </div>
+
+  </template>
+
+  <script type="module" src="js/pages/student-dashboard.js"></script>
+
+</body>
+</html>
