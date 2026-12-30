@@ -182,37 +182,130 @@
             <span class="classroom-stage-label">TEACHER VIEW</span>
           </div>
 
-          <div id="video-stage" class="classroom-video-stage">
+          
+<div class="classroom-stage-grid">
 
-            <div class="classroom-stage-placeholder">
-              <div class="classroom-placeholder-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="1.7" stroke-linecap="round"
-                  stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="6" width="13" height="12" rx="2"/>
-                  <path d="m16 10 5-3v10l-5-3"/>
-                </svg>
-              </div>
+  <!-- TEACHER VIDEO AREA -->
+  <div class="classroom-stage-media">
 
-              <h3>Your classroom is ready</h3>
-              <p>
-                Join the session to activate your classroom.
-              </p>
-            </div>
+    <div id="video-stage" class="classroom-video-stage">
 
-            <video
-              id="local-video"
-              autoplay
-              muted
-              playsinline
-            ></video>
+      <div class="classroom-stage-placeholder">
+        <div class="classroom-placeholder-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.7" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="6" width="13" height="12" rx="2"/>
+            <path d="m16 10 5-3v10l-5-3"/>
+          </svg>
+        </div>
 
-            <div class="classroom-video-label">
-              <span class="classroom-video-dot"></span>
-              You
-            </div>
+        <h3>Your classroom is ready</h3>
+        <p>
+          Join the session to activate your classroom.
+        </p>
+      </div>
 
-          </div>
+      <video
+        id="local-video"
+        autoplay
+        muted
+        playsinline
+      ></video>
+
+      <div class="classroom-video-label">
+        <span class="classroom-video-dot"></span>
+        You
+      </div>
+
+    </div>
+
+    <!-- SCREEN PREVIEW -->
+    <div
+      id="screen-preview"
+      class="classroom-screen-preview"
+      hidden
+    >
+      <div class="classroom-screen-preview-heading">
+        <span>Screen sharing preview</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- QUESTIONS PANEL -->
+  <aside class="classroom-chat-panel" aria-label="Questions">
+
+    <div class="classroom-chat-header">
+      <div class="classroom-chat-heading">
+        <span class="classroom-chat-icon" aria-hidden="true">?</span>
+        <div>
+          <h2>Questions</h2>
+          <p>Questions from your students</p>
+        </div>
+      </div>
+
+      <span class="classroom-chat-label">CLASS CHAT</span>
+    </div>
+
+    <div
+      id="chat-list"
+      class="classroom-chat-list"
+      aria-live="polite"
+      aria-relevant="additions"
+    >
+      <p id="chat-empty" class="classroom-chat-empty" hidden>
+        No questions yet.
+      </p>
+    </div>
+
+    <p
+      id="chat-error"
+      class="classroom-chat-error"
+      role="alert"
+      hidden
+    ></p>
+
+    <form id="chat-form" class="classroom-chat-form">
+
+      <label for="chat-input" class="classroom-chat-input-label">
+        Your message
+      </label>
+
+      <textarea
+        id="chat-input"
+        maxlength="2000"
+        placeholder="Write a message to your students..."
+        rows="3"
+      ></textarea>
+
+      <div class="classroom-chat-form-footer">
+        <span>Maximum 2,000 characters</span>
+
+        <button
+          type="submit"
+          id="chat-button"
+          class="classroom-chat-send-button"
+        >
+          <span>Send message</span>
+          <span aria-hidden="true">➤</span>
+        </button>
+      </div>
+
+    </form>
+
+  </aside>
+
+</div>
+
+<template id="message-template">
+  <div class="chat-message">
+    <strong class="message-author"></strong>
+    <span class="message-time"></span>
+    <p class="message-text"></p>
+    <button type="button" class="message-hide" hidden>Hide</button>
+  </div>
+</template>
 
           <!-- SCREEN PREVIEW -->
           <div
