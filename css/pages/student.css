@@ -795,3 +795,207 @@
     transition: none;
   }
 }
+
+/* =========================================
+   STUDENT ENROLLMENT PAGE
+========================================= */
+
+.student-enrollment-card {
+  width: 100%;
+  max-width: 680px;
+  padding: 29px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  box-shadow: 0 7px 25px rgba(20, 33, 61, 0.035);
+}
+
+.student-enrollment-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 27px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.student-enrollment-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 45px;
+  width: 45px;
+  height: 45px;
+  color: #2457d6;
+  background: #edf3ff;
+  border: 1px solid #dce7ff;
+  border-radius: 10px;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.student-enrollment-card-header h2 {
+  margin: 2px 0 7px;
+  color: #14213d;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.student-enrollment-card-header p {
+  margin: 0;
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Enrollment form */
+
+.student-enrollment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  width: 100%;
+}
+
+.student-enrollment-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  margin: 0;
+}
+
+.student-enrollment-form .form-group label {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.student-enrollment-form select {
+  display: block;
+  width: 100%;
+  min-height: 47px;
+  padding: 0 14px;
+  color: #172033;
+  background: #ffffff;
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-enrollment-form select:hover {
+  border-color: #b9c6d8;
+}
+
+.student-enrollment-form select:focus {
+  border-color: #2457d6;
+  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.11);
+}
+
+.student-request-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 47px;
+  margin-top: 2px;
+  padding: 0 18px;
+  color: #ffffff;
+  background: #2457d6;
+  border: 1px solid #2457d6;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.student-request-button:hover {
+  color: #ffffff;
+  background: #1946b8;
+  border-color: #1946b8;
+  transform: translateY(-1px);
+}
+
+.student-request-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Request history */
+
+.student-requests-section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.student-requests-section .student-section-header {
+  margin-bottom: 18px;
+}
+
+/* Notice message */
+
+.student-message-notice {
+  color: #067647;
+  background: #ecfdf3;
+  border-color: #abefc6;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .student-enrollment-card {
+    max-width: 100%;
+    padding: 24px;
+  }
+
+  .student-enrollment-card-header {
+    margin-bottom: 23px;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-enrollment-card {
+    padding: 20px 16px;
+  }
+
+  .student-enrollment-card-header {
+    gap: 12px;
+    padding-bottom: 19px;
+  }
+
+  .student-enrollment-icon {
+    flex-basis: 39px;
+    width: 39px;
+    height: 39px;
+  }
+
+  .student-enrollment-card-header h2 {
+    font-size: 16px;
+  }
+
+  .student-enrollment-card-header p {
+    font-size: 11px;
+  }
+
+  .student-enrollment-form {
+    gap: 18px;
+  }
+
+  .student-enrollment-form select {
+    min-height: 45px;
+    font-size: 12px;
+  }
+
+  .student-request-button {
+    min-height: 45px;
+  }
+}
