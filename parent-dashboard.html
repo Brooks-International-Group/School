@@ -205,6 +205,56 @@
               <span aria-hidden="true">→</span>
             </a>
           </div>
+        
+<!-- PARENT ATTENDANCE -->
+<section class="parent-attendance-section" aria-labelledby="parent-attendance-title">
+
+  <div class="parent-attendance-header">
+    <div>
+      <span class="parent-attendance-eyebrow">LEARNING ACTIVITY</span>
+      <h2 id="parent-attendance-title">Attendance</h2>
+      <p>Review your child's attendance and past lessons.</p>
+    </div>
+  </div>
+
+  <div class="parent-attendance-filter">
+    <label for="attendance-child">Select child</label>
+
+    <select id="attendance-child">
+      <option value="">Select a child</option>
+    </select>
+  </div>
+
+  <p
+    id="attendance-summary"
+    class="parent-attendance-summary"
+    aria-live="polite"
+  >
+    Select a child to view attendance information.
+  </p>
+
+  <div
+    id="attendance-list"
+    class="parent-attendance-list"
+    aria-live="polite"
+  ></div>
+
+  <p
+    id="attendance-empty"
+    class="parent-attendance-empty"
+    hidden
+  >
+    No past lessons yet.
+  </p>
+
+</section>
+
+<template id="attendance-template">
+  <div class="academic-row">
+    <strong class="row-name"></strong>
+    <span class="row-details"></span>
+  </div>
+</template>
 
         </section>
 
