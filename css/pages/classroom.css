@@ -1338,3 +1338,199 @@
   }
 
 }
+
+/* =========================================
+   BROOKS-CAMPUS — CLASSROOM ATTENDANCE
+   DAY 35
+========================================= */
+
+.classroom-attendance {
+  width: 100%;
+  margin-top: 22px;
+  padding: 23px;
+  border: 1px solid #e5eaf1;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(20, 33, 61, 0.045);
+}
+
+/* Header */
+
+.classroom-attendance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 19px;
+}
+
+.classroom-attendance-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.classroom-attendance-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #edf3ff;
+  color: #2457d6;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.classroom-attendance-heading h2 {
+  margin: 0 0 5px;
+  color: #172033;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.classroom-attendance-heading p {
+  margin: 0;
+  color: #718096;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Refresh button */
+
+.classroom-attendance-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 0 14px;
+  border: 1px solid #dce5f3;
+  border-radius: 9px;
+  background: #f8faff;
+  color: #2457d6;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.classroom-attendance-refresh:hover {
+  border-color: #2457d6;
+  background: #edf3ff;
+}
+
+.classroom-attendance-refresh:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Summary */
+
+.classroom-attendance-summary {
+  margin: 0 0 15px;
+  padding: 12px 14px;
+  border: 1px solid #dcebe5;
+  border-radius: 9px;
+  background: #f0faf5;
+  color: #287451;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Attendance list */
+
+.classroom-attendance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+}
+
+.classroom-attendance-list .academic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 58px;
+  padding: 12px 15px;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.classroom-attendance-list .academic-row:hover {
+  border-color: #d5e1f5;
+  background: #f9fbff;
+}
+
+.classroom-attendance-list .row-name {
+  overflow-wrap: anywhere;
+  color: #172033;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.classroom-attendance-list .row-details {
+  flex-shrink: 0;
+  color: #667085;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* Empty state */
+
+.classroom-attendance-empty {
+  margin: 0;
+  padding: 28px 15px;
+  border: 1px dashed #dce3ed;
+  border-radius: 10px;
+  background: #fafbfd;
+  color: #8490a3;
+  font-size: 12px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* Hidden state */
+
+.classroom-attendance [hidden] {
+  display: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .classroom-attendance {
+    margin-top: 17px;
+    padding: 17px;
+  }
+
+  .classroom-attendance-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .classroom-attendance-refresh {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .classroom-attendance {
+    padding: 14px;
+  }
+
+  .classroom-attendance-list .academic-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .classroom-attendance-list .row-details {
+    text-align: left;
+  }
+}
