@@ -285,6 +285,63 @@
 
         </div>
       </section>
+  
+<!-- Enrollment requests -->
+<section class="students-section">
+
+  <div class="students-section-heading">
+    <div>
+      <span class="students-section-eyebrow">STUDENT MANAGEMENT</span>
+      <h2>Enrollment requests</h2>
+      <p>Review student requests and assign them to a class.</p>
+    </div>
+  </div>
+
+  <div
+    id="request-list"
+    class="parents-list"
+  ></div>
+
+  <p
+    id="request-empty"
+    class="parents-empty"
+    hidden
+  >
+    No pending enrollment requests.
+  </p>
+
+</section>
+
+<!-- Enrollment request template -->
+<template id="request-template">
+
+  <div class="academic-row">
+
+    <strong class="row-name"></strong>
+
+    <span class="row-details"></span>
+
+    <select class="row-class" aria-label="Select class">
+      <option value="">Select class</option>
+    </select>
+
+    <button
+      type="button"
+      class="row-approve"
+    >
+      Approve
+    </button>
+
+    <button
+      type="button"
+      class="row-reject"
+    >
+      Reject
+    </button>
+
+  </div>
+
+</template>
 
       <!-- CLASS ENROLLMENT -->
       <section class="students-section">
