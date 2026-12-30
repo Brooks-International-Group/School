@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your school enrollment on BROOKS-Campus.">
+  <meta name="theme-color" content="#14213d">
+
+  <title>Enrollment | BROOKS-Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/student.css">
+</head>
+
+<body class="student-dashboard-page" data-role="student">
+
+  <div class="student-dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="student-sidebar">
+
+      <a href="student-dashboard.html" class="student-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus"
+          class="student-brand-logo"
+        >
+      </a>
+
+      <div class="student-sidebar-section">
+
+        <span class="student-sidebar-label">STUDENT PORTAL</span>
+
+        <nav class="student-navigation">
+
+          <a href="student-dashboard.html" class="student-nav-link">
+            <span>Dashboard</span>
+          </a>
+
+          <a
+            href="student-enrollment.html"
+            class="student-nav-link active"
+            aria-current="page"
+          >
+            <span>Enrollment</span>
+          </a>
+
+        </nav>
+
+      </div>
+
+      <div class="student-sidebar-bottom">
+
+        <div class="student-sidebar-account">
+          <div class="student-account-avatar">S</div>
+
+          <div class="student-account-info">
+            <span class="student-account-label">Student account</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="student-logout-button"
+        >
+          Log out
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="student-dashboard-main">
+
+      <header class="student-dashboard-header">
+
+        <div>
+          <span class="student-dashboard-eyebrow">
+            STUDENT PORTAL
+          </span>
+
+          <h1 class="student-dashboard-title">
+            Enrollment
+          </h1>
+
+          <p class="student-dashboard-subtitle">
+            Request enrollment in an academic year and grade level.
+          </p>
+        </div>
+
+      </header>
+
+      <section class="student-dashboard-content">
+
+        <!-- Loading -->
+        <div
+          id="loading"
+          class="student-message student-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Loading enrollment information...
+        </div>
+
+        <!-- Error -->
+        <div
+          id="error"
+          class="student-message student-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        ></div>
+
+        <!-- Notice -->
+        <div
+          id="notice"
+          class="student-message student-message-notice"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <!-- Enrollment request form -->
+        <section class="student-enrollment-card">
+
+          <div class="student-enrollment-card-header">
+
+            <div class="student-enrollment-icon" aria-hidden="true">
+              +
+            </div>
+
+            <div>
+              <span class="student-card-eyebrow">
+                NEW REQUEST
+              </span>
+
+              <h2>Request enrollment</h2>
+
+              <p>
+                Select the academic year and grade level you want to join.
+              </p>
+            </div>
+
+          </div>
+
+          <form id="request-form" class="student-enrollment-form">
+
+            <div class="form-group">
+              <label for="request-year">Academic year</label>
+
+              <select id="request-year" name="request-year" required>
+                <option value="">Select</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="request-grade">Grade level</label>
+
+              <select id="request-grade" name="request-grade" required>
+                <option value="">Select</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              id="request-button"
+              class="btn btn-primary student-request-button"
+            >
+              Submit enrollment request
+            </button>
+
+          </form>
+
+        </section>
+
+        <!-- Existing enrollment requests -->
+        <section class="student-requests-section">
+
+          <div class="student-section-header">
+            <div>
+              <span class="student-section-eyebrow">
+                ENROLLMENT HISTORY
+              </span>
+
+              <h2>My requests</h2>
+
+              <p>
+                Check the status of your enrollment requests.
+              </p>
+            </div>
+          </div>
+
+          <div
+            id="request-list"
+            class="student-upcoming-list"
+          ></div>
+
+          <p
+            id="request-empty"
+            class="student-empty"
+            hidden
+          >
+            You have not submitted any enrollment requests yet.
+          </p>
+
+        </section>
+
+      </section>
+
+      <footer class="student-dashboard-footer">
+        <p>© 2026 BROOKS-Campus. All rights reserved.</p>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- Enrollment request template -->
+  <template id="request-template">
+
+    <div class="academic-row">
+
+      <strong class="row-name"></strong>
+
+      <span class="row-details"></span>
+
+    </div>
+
+  </template>
+
+  <script type="module" src="js/pages/student-enrollment.js"></script>
+
+</body>
+</html>
