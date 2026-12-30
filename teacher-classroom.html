@@ -308,6 +308,63 @@
   </div>
 </template>
 
+<!-- ATTENDANCE SECTION -->
+<section class="classroom-attendance" aria-labelledby="attendance-title">
+
+  <div class="classroom-attendance-header">
+
+    <div class="classroom-attendance-heading">
+      <span class="classroom-attendance-icon" aria-hidden="true">✓</span>
+
+      <div>
+        <h2 id="attendance-title">Attendance</h2>
+        <p>Monitor students attending this live class.</p>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="attendance-refresh"
+      class="classroom-attendance-refresh"
+    >
+      <span aria-hidden="true">↻</span>
+      Refresh
+    </button>
+
+  </div>
+
+  <p
+    id="attendance-summary"
+    class="classroom-attendance-summary"
+    aria-live="polite"
+  >
+    Attendance information is not available yet.
+  </p>
+
+  <div
+    id="attendance-list"
+    class="classroom-attendance-list"
+    aria-live="polite"
+  >
+  </div>
+
+  <p
+    id="attendance-empty"
+    class="classroom-attendance-empty"
+    hidden
+  >
+    No students are currently attending this class.
+  </p>
+
+</section>
+
+<template id="attendance-template">
+  <div class="academic-row">
+    <strong class="row-name"></strong>
+    <span class="row-details"></span>
+  </div>
+</template>
+
           <!-- SCREEN PREVIEW -->
           <div
             id="screen-preview"
