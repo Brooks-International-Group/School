@@ -398,3 +398,145 @@
     padding: 12px;
   }
 }
+
+/* =========================================
+   ENROLLMENT REQUESTS
+========================================= */
+
+.students-section {
+  width: 100%;
+  margin-top: 32px;
+}
+
+.students-section-heading {
+  margin-bottom: 19px;
+}
+
+.students-section-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: #2457d6;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.students-section-heading h2 {
+  margin: 0;
+  color: #14213d;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.students-section-heading p {
+  margin-top: 7px;
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+#request-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+#request-list .academic-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  width: 100%;
+  padding: 17px 19px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 9px;
+}
+
+#request-list .row-name {
+  flex: 1 1 150px;
+  color: #14213d;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+#request-list .row-details {
+  flex: 1 1 130px;
+  color: #667085;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#request-list .row-class {
+  flex: 1 1 150px;
+  min-height: 39px;
+  padding: 0 10px;
+  color: #344054;
+  background: #ffffff;
+  border: 1px solid #dce2eb;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+#request-list .row-class:focus {
+  border-color: #2457d6;
+  outline: 3px solid rgba(36, 87, 214, 0.1);
+}
+
+#request-list .row-approve,
+#request-list .row-reject {
+  min-height: 37px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#request-list .row-approve {
+  color: #ffffff;
+  background: #2457d6;
+  border: 1px solid #2457d6;
+}
+
+#request-list .row-approve:hover {
+  background: #1946b8;
+  border-color: #1946b8;
+}
+
+#request-list .row-reject {
+  color: #b42318;
+  background: #fff1f0;
+  border: 1px solid #fecdca;
+}
+
+#request-list .row-reject:hover {
+  background: #fee4e2;
+  border-color: #fda29b;
+}
+
+#request-list .row-approve:focus-visible,
+#request-list .row-reject:focus-visible {
+  outline: 3px solid rgba(36, 87, 214, 0.18);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  #request-list .academic-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  #request-list .row-class {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  #request-list .row-approve,
+  #request-list .row-reject {
+    width: 100%;
+  }
+}
