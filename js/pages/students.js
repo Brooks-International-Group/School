@@ -67,11 +67,55 @@ function renderStudents() {
     (s) => supabase.rpc("remove_student", { p_membership: s.id }));
 }
 
+function renderRequests(requests, grades, years, classes) {
+  const list = byId("request-list");
+  list.replaceChildren();
+  byId("request-empty").hidden = requests.length > 0;
+  const nameOf = (items, id) => items.find((item) => item.id === id)?.name ?? "";
+
+  for (const request of requests) {
+    const row = byId("request-template").content.firstElementChild.cloneNode(true);
+    row.querySelector(".row-name").textContent =
+      students.find((s) => s.id === request.student_membership_id)?.name ?? "—";
+    row.querySelector(".row-details").textContent =
+      `${nameOf(grades, request.requested_grade_level_id)} · ${nameOf(years, request.academic_year_id)}`;
+
+    // Seules les classes de la bonne année et du bon niveau sont proposées.
+    const select = row.querySelector(".row-class");
+    for (const room of classes.filter((c) => c.status === "active"
+        && c.academic_year_id === request.academic_year_id
+        && c.grade_level_id === request.requested_grade_level_id)) {
+      select.add(new Option(room.name, room.id));
+    }
+
+    const approve = row.querySelector(".row-approve");
+    const reject = row.querySelector(".row-reject");
+    approve.textContent = t("approve");
+    reject.textContent = t("reject");
+
+    const review = async (p_class) => {
+      approve.disabled = reject.disabled = true;
+      const { error } = await supabase.rpc("review_enrollment_request", { p_request: request.id, p_class });
+      if (error) {
+        approve.disabled = reject.disabled = false;
+        return fail(error);
+      }
+      show("notice", "ok_saved");
+      await refresh().catch(fail);
+    };
+    approve.addEventListener("click", () => select.value ? review(select.value) : show("error", "err_select_class"));
+    reject.addEventListener("click", () => window.confirm(t("confirm_reject_request")) && review(null));
+    list.append(row);
+  }
+}
+
 async function refresh() {
-  const [members, years, classes, enrollments] = await Promise.all([
+  const [members, years, classes, enrollments, grades, requests] = await Promise.all([
     read(table("school_memberships").eq("role", "student").eq("status", "active")),
     read(table("academic_years")), read(table("classes")),
     read(table("student_enrollments").eq("status", "active")),
+    read(table("grade_levels")),
+    read(table("enrollment_requests").eq("status", "pending")),
   ]);
   const profiles = members.length
     ? await read(supabase.from("profiles").select("id, first_name, last_name").in("id", members.map((m) => m.user_id)))
@@ -86,6 +130,7 @@ async function refresh() {
     room ? `${room.name} (${years.find((y) => y.id === room.academic_year_id)?.name ?? ""})` : "—";
 
   renderStudents();
+  renderRequests(requests, grades, years, classes);
   renderList("enrollment", enrollments,
     (e) => studentName(e.student_membership_id),
     (e) => classLabel(classes.find((c) => c.id === e.class_id)),
