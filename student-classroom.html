@@ -133,33 +133,130 @@
       <!-- CLASSROOM -->
       <section class="classroom-content">
 
-        <div class="classroom-stage-wrapper">
+        
+<div class="classroom-stage-grid">
 
-          <div id="video-stage" class="classroom-video-stage">
+  <!-- VIDEO AREA -->
+  <div class="classroom-stage-media">
 
-            <div class="classroom-stage-placeholder">
-              <div class="classroom-placeholder-icon">
-                <span aria-hidden="true">▣</span>
-              </div>
+    <div id="video-stage" class="classroom-video-stage">
 
-              <p id="stage-placeholder">
-                Waiting for your teacher...
-              </p>
+      <div class="classroom-stage-placeholder">
+        <div class="classroom-placeholder-icon">
+          <span aria-hidden="true">▣</span>
+        </div>
 
-              <span class="classroom-stage-caption">
-                Your teacher's camera will appear here.
-              </span>
-            </div>
+        <p id="stage-placeholder">
+          Waiting for your teacher...
+        </p>
 
-            <video
-              id="remote-video"
-              class="classroom-remote-video"
-              autoplay
-              playsinline
-              hidden
-            ></video>
+        <span class="classroom-stage-caption">
+          Your teacher's camera will appear here.
+        </span>
+      </div>
 
-          </div>
+      <video
+        id="remote-video"
+        class="classroom-remote-video"
+        autoplay
+        playsinline
+        hidden
+      ></video>
+
+    </div>
+
+    <!-- TEACHER SCREEN SHARING -->
+    <div id="screen-stage" class="classroom-screen-stage" hidden>
+
+      <div class="classroom-screen-header">
+        <span class="classroom-live-indicator"></span>
+        Teacher's screen
+      </div>
+
+      <video
+        id="screen-video"
+        class="classroom-screen-video"
+        autoplay
+        playsinline
+      ></video>
+
+    </div>
+
+  </div>
+
+  <!-- QUESTIONS PANEL -->
+  <aside class="classroom-chat-panel" aria-label="Questions">
+
+    <div class="classroom-chat-header">
+      <div class="classroom-chat-heading">
+        <span class="classroom-chat-icon" aria-hidden="true">?</span>
+        <div>
+          <h2>Questions</h2>
+          <p>Ask your teacher a question</p>
+        </div>
+      </div>
+
+      <span class="classroom-chat-label">CLASS CHAT</span>
+    </div>
+
+    <div
+      id="chat-list"
+      class="classroom-chat-list"
+      aria-live="polite"
+      aria-relevant="additions"
+    >
+      <p id="chat-empty" class="classroom-chat-empty" hidden>
+        No questions yet.
+      </p>
+    </div>
+
+    <p
+      id="chat-error"
+      class="classroom-chat-error"
+      role="alert"
+      hidden
+    ></p>
+
+    <form id="chat-form" class="classroom-chat-form">
+
+      <label for="chat-input" class="classroom-chat-input-label">
+        Your question
+      </label>
+
+      <textarea
+        id="chat-input"
+        maxlength="2000"
+        placeholder="Type your question here..."
+        rows="3"
+      ></textarea>
+
+      <div class="classroom-chat-form-footer">
+        <span>Maximum 2,000 characters</span>
+
+        <button
+          type="submit"
+          id="chat-button"
+          class="classroom-chat-send-button"
+        >
+          <span>Send question</span>
+          <span aria-hidden="true">➤</span>
+        </button>
+      </div>
+
+    </form>
+
+  </aside>
+
+</div>
+
+<template id="message-template">
+  <div class="chat-message">
+    <strong class="message-author"></strong>
+    <span class="message-time"></span>
+    <p class="message-text"></p>
+    <button type="button" class="message-hide" hidden>Hide</button>
+  </div>
+</template>
 
           <!-- TEACHER SCREEN SHARING -->
           <div id="screen-stage" class="classroom-screen-stage" hidden>
