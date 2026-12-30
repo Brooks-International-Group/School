@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14213d">
+
+  <title>Live Classroom | BROOKS-Campus</title>
+  <meta
+    name="description"
+    content="Join your live classroom on BROOKS-Campus."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/student.css">
+  <link rel="stylesheet" href="css/pages/classroom.css">
+</head>
+
+<body class="student-dashboard-page" data-role="student">
+
+  <div class="student-dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="student-sidebar">
+
+      <a href="student-dashboard.html" class="student-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus"
+          class="student-brand-logo"
+        >
+      </a>
+
+      <div class="student-sidebar-section">
+        <span class="student-sidebar-label">STUDENT MENU</span>
+
+        <nav class="student-navigation">
+
+          <a href="student-dashboard.html" class="student-nav-link">
+            <span class="nav-icon" aria-hidden="true">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="student-enrollment.html" class="student-nav-link">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span>Enrollment</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <div class="student-sidebar-bottom">
+        <div class="student-sidebar-account">
+          <div class="student-account-avatar">S</div>
+
+          <div class="student-account-info">
+            <span class="student-account-label">Student account</span>
+            <strong>BROOKS-Campus</strong>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="student-logout-button"
+        >
+          <span aria-hidden="true">↪</span>
+          <span>Log out</span>
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="student-dashboard-main">
+
+      <header class="student-dashboard-header classroom-header">
+
+        <div>
+          <span class="student-dashboard-eyebrow">
+            LIVE LEARNING
+          </span>
+
+          <h1 id="session-title" class="student-dashboard-title">
+            Live Classroom
+          </h1>
+
+          <p id="connection-status" class="classroom-connection-status">
+            Waiting to join the classroom.
+          </p>
+        </div>
+
+        <a href="student-dashboard.html" class="classroom-back-link">
+          <span aria-hidden="true">←</span>
+          Back to dashboard
+        </a>
+
+      </header>
+
+      <!-- STATUS MESSAGES -->
+      <div
+        id="loading"
+        class="classroom-message classroom-loading"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        Connecting to classroom...
+      </div>
+
+      <div
+        id="error"
+        class="classroom-message classroom-error"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      ></div>
+
+      <!-- CLASSROOM -->
+      <section class="classroom-content">
+
+        <div class="classroom-stage-wrapper">
+
+          <div id="video-stage" class="classroom-video-stage">
+
+            <div class="classroom-stage-placeholder">
+              <div class="classroom-placeholder-icon">
+                <span aria-hidden="true">▣</span>
+              </div>
+
+              <p id="stage-placeholder">
+                Waiting for your teacher...
+              </p>
+
+              <span class="classroom-stage-caption">
+                Your teacher's camera will appear here.
+              </span>
+            </div>
+
+            <video
+              id="remote-video"
+              class="classroom-remote-video"
+              autoplay
+              playsinline
+              hidden
+            ></video>
+
+          </div>
+
+          <!-- TEACHER SCREEN SHARING -->
+          <div id="screen-stage" class="classroom-screen-stage" hidden>
+
+            <div class="classroom-screen-header">
+              <span class="classroom-live-indicator"></span>
+              Teacher's screen
+            </div>
+
+            <video
+              id="screen-video"
+              class="classroom-screen-video"
+              autoplay
+              playsinline
+            ></video>
+
+          </div>
+
+        </div>
+
+        <!-- REMOTE AUDIO -->
+        <div
+          id="audio-container"
+          class="classroom-audio-container"
+          aria-label="Classroom audio"
+        ></div>
+
+        <!-- CLASSROOM CONTROLS -->
+        <div class="classroom-controls">
+
+          <button
+            type="button"
+            id="join-button"
+            class="classroom-control-button classroom-join-button"
+          >
+            <span aria-hidden="true">▶</span>
+            Join classroom
+          </button>
+
+          <button
+            type="button"
+            id="sound-button"
+            class="classroom-control-button classroom-sound-button"
+            hidden
+          >
+            <span aria-hidden="true">◖</span>
+            Enable sound
+          </button>
+
+          <button
+            type="button"
+            id="leave-button"
+            class="classroom-control-button classroom-leave-button"
+            disabled
+          >
+            <span aria-hidden="true">✕</span>
+            Leave classroom
+          </button>
+
+        </div>
+
+        <div class="classroom-security-note">
+          <span aria-hidden="true">🔒</span>
+          <p>
+            This classroom is private. Only authorized students can join.
+          </p>
+        </div>
+
+      </section>
+
+      <footer class="student-dashboard-footer">
+        <span>© 2026 BROOKS-Campus</span>
+        <span>Learn without limits.</span>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/pages/student-classroom.js"></script>
+
+</body>
+</html>
