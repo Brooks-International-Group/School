@@ -2115,3 +2115,188 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* =========================================
+   BROOKS-CAMPUS — PARENT ATTENDANCE
+   DAY 36
+========================================= */
+
+.parent-attendance-section {
+  width: 100%;
+  margin-top: 28px;
+  padding: 25px;
+  border: 1px solid #e5eaf1;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px rgba(20, 33, 61, 0.045);
+}
+
+/* Header */
+
+.parent-attendance-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.parent-attendance-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #2457d6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.parent-attendance-header h2 {
+  margin: 0 0 7px;
+  color: #172033;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.parent-attendance-header p {
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Child selector */
+
+.parent-attendance-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 430px;
+  margin-bottom: 18px;
+}
+
+.parent-attendance-filter label {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.parent-attendance-filter select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  outline: none;
+  background: #fbfcfe;
+  color: #172033;
+  font-size: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.parent-attendance-filter select:focus {
+  border-color: #2457d6;
+  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.1);
+}
+
+/* Summary */
+
+.parent-attendance-summary {
+  margin: 0 0 16px;
+  padding: 13px 15px;
+  border: 1px solid #dce5f5;
+  border-radius: 9px;
+  background: #f4f7ff;
+  color: #31558e;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Attendance list */
+
+.parent-attendance-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.parent-attendance-list .academic-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 59px;
+  padding: 13px 15px;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.parent-attendance-list .academic-row:hover {
+  border-color: #d5e1f5;
+  background: #f9fbff;
+}
+
+.parent-attendance-list .row-name {
+  color: #172033;
+  font-size: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.parent-attendance-list .row-details {
+  flex-shrink: 0;
+  color: #667085;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* Empty state */
+
+.parent-attendance-empty {
+  margin: 0;
+  padding: 30px 16px;
+  border: 1px dashed #dce3ed;
+  border-radius: 10px;
+  background: #fafbfd;
+  color: #8490a3;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Hidden */
+
+.parent-attendance-section [hidden] {
+  display: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .parent-attendance-section {
+    padding: 19px;
+  }
+
+  .parent-attendance-filter {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .parent-attendance-section {
+    padding: 15px;
+  }
+
+  .parent-attendance-list .academic-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .parent-attendance-list .row-details {
+    text-align: left;
+  }
+}
