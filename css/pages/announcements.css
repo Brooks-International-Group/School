@@ -1,0 +1,186 @@
+
+/* =========================================
+   ANNOUNCEMENTS — DAY 41
+========================================= */
+
+.announcements-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+.announcement-card {
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5eaf1;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(20, 33, 61, 0.045);
+}
+
+.announcement-card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 24px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.announcement-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  color: #2457d6;
+  background: #edf3ff;
+  border: 1px solid #dce7ff;
+  border-radius: 14px;
+}
+
+.announcement-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
+.announcement-card-header h2 {
+  margin: 0 0 6px;
+  color: #172033;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.announcement-card-header p {
+  margin: 0;
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.announcement-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.announcement-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.announcement-field label {
+  color: #344054;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.announcement-field input,
+.announcement-field select,
+.announcement-field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  color: #172033;
+  background: #f8faff;
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.announcement-field input,
+.announcement-field select {
+  min-height: 48px;
+}
+
+.announcement-field textarea {
+  min-height: 160px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.announcement-field input:focus,
+.announcement-field select:focus,
+.announcement-field textarea:focus {
+  border-color: #2457d6;
+  box-shadow: 0 0 0 3px rgba(36, 87, 214, 0.10);
+}
+
+.announcement-field input::placeholder,
+.announcement-field textarea::placeholder {
+  color: #98a2b3;
+}
+
+.announcement-field-hint {
+  color: #98a2b3;
+  font-size: 10px;
+}
+
+.announcement-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0f5;
+}
+
+.announcement-form-footer p {
+  margin: 0;
+  color: #667085;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.announcement-submit-button {
+  min-height: 46px;
+  padding: 0 22px;
+  color: #ffffff;
+  background: #2457d6;
+  border: 1px solid #2457d6;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.announcement-submit-button:hover {
+  background: #1946b8;
+  transform: translateY(-1px);
+}
+
+.announcement-submit-button:focus-visible {
+  outline: 3px solid rgba(36, 87, 214, 0.25);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .announcements-content {
+    margin-top: 20px;
+  }
+
+  .announcement-card {
+    padding: 20px;
+  }
+
+  .announcement-card-header {
+    align-items: flex-start;
+  }
+
+  .announcement-form-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .announcement-submit-button {
+    width: 100%;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
