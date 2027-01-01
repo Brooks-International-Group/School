@@ -1239,3 +1239,74 @@
         transition-duration: 0.01ms !important;
     }
 }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  color: #172033;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+
+.form-group input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid #dce3ed;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #172033;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.form-group input::placeholder {
+  color: #a0a9b8;
+  font-weight: 400;
+}
+
+.form-group input:hover {
+  border-color: #b8c5d8;
+}
+
+.form-group input:focus {
+  border-color: #2457d6;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(36, 87, 214, 0.09);
+}
+
+.form-group input:disabled {
+  background: #f1f4f9;
+  color: #98a2b3;
+  cursor: not-allowed;
+}
+
+.form-group input:invalid:not(:placeholder-shown) {
+  border-color: #d64545;
+}
+
+@media (max-width: 480px) {
+  .form-group {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .form-group input {
+    min-height: 50px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+}
