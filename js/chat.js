@@ -16,7 +16,33 @@ function showError(key) {
   byId("chat-error").hidden = !key;
 }
 
+// Choix du motif, affiché dans le message.
+let reporting = false;
+function askReason(button, messageId) {
+  reporting = true; // la liste n'est pas redessinée pendant le choix
+  const select = document.createElement("select");
+  select.add(new Option(t("choose_reason"), ""));
+  for (const reason of ["inappropriate_content", "harassment", "spam", "other"]) {
+    select.add(new Option(t(`reason_${reason}`), reason));
+  }
+  select.add(new Option(t("cancel_session"), "cancel"));
+  button.replaceWith(select);
+  select.addEventListener("change", async () => {
+    if (!select.value) return;
+    select.disabled = true;
+    if (select.value !== "cancel") {
+      const { error } = await supabase.rpc("report_message", { p_message: messageId, p_reason: select.value });
+      if (error) console.error(error);
+      const known = { own_message: "err_own_message", already_reported: "err_already_reported" };
+      showError(error ? known[error.message] ?? "err_generic" : "ok_reported");
+    }
+    reporting = false;
+    await refresh();
+  });
+}
+
 function render(messages) {
+  if (reporting) return;
   const atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 40;
   list.querySelectorAll(".chat-message").forEach((element) => element.remove());
   byId("chat-empty").hidden = messages.length > 0;
@@ -43,6 +69,11 @@ function render(messages) {
       if (error) { console.error(error); showError("err_generic"); }
       await refresh();
     });
+    const report = row.querySelector(".message-report");
+    if (report) {
+      report.textContent = t("report");
+      report.addEventListener("click", () => askReason(report, item.id));
+    }
     list.append(row);
   }
   if (atBottom) list.scrollTop = list.scrollHeight;
