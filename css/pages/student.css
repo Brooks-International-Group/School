@@ -999,3 +999,44 @@
     min-height: 45px;
   }
 }
+
+/* =========================================
+   CHAT MESSAGE REPORT BUTTON
+========================================= */
+
+.message-report {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 25px;
+  padding: 3px 8px;
+  margin-top: 5px;
+  color: #98a2b3;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.75;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.message-report:hover {
+  color: #b42318;
+  background: #fff1f0;
+  border-color: #fecdca;
+  opacity: 1;
+}
+
+.message-report:focus-visible {
+  color: #b42318;
+  outline: 2px solid #f04438;
+  outline-offset: 2px;
+  opacity: 1;
+}
