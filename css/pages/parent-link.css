@@ -751,3 +751,91 @@
     transition: none;
   }
 }
+
+/* =========================================
+   PARENT LINK — CHILD IDENTIFIER FIELD
+========================================= */
+
+.parent-link-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.parent-link-field label {
+  color: #172033;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.1px;
+}
+
+.parent-link-field input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+
+  background: #ffffff;
+  color: #172033;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.parent-link-field input::placeholder {
+  color: #a0a9b8;
+  font-weight: 400;
+}
+
+.parent-link-field input:hover {
+  border-color: #b8c5d8;
+}
+
+.parent-link-field input:focus {
+  border-color: #2457d6;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(36, 87, 214, 0.09);
+}
+
+.parent-link-field input:focus::placeholder {
+  color: #c0c8d5;
+}
+
+.parent-link-field input:disabled {
+  background: #f1f4f9;
+  color: #98a2b3;
+  cursor: not-allowed;
+}
+
+.parent-link-field input:invalid:not(:placeholder-shown) {
+  border-color: #d64545;
+}
+
+.parent-link-field input:invalid:not(:placeholder-shown):focus {
+  box-shadow: 0 0 0 4px rgba(214, 69, 69, 0.09);
+}
+
+@media (max-width: 480px) {
+  .parent-link-field {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .parent-link-field input {
+    min-height: 49px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+}
