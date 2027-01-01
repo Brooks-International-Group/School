@@ -120,17 +120,20 @@
 
           <form id="link-form" class="parent-link-form">
 
-            <div class="form-group">
-              <label for="child-email">Child's email address</label>
-              <input
-                type="email"
-                id="child-email"
-                name="child-email"
-                placeholder="student@example.com"
-                autocomplete="email"
-                required
-              >
-            </div>
+            
+<div class="parent-link-field">
+  <label for="child-email">Child's email or username</label>
+  <input
+    type="text"
+    id="child-email"
+    name="child_email"
+    placeholder="Enter child's email or username"
+    autocomplete="off"
+    maxlength="254"
+    required
+  >
+</div>
+
 
             <div class="form-group">
               <label for="relationship">Your relationship to the child</label>
