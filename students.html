@@ -238,6 +238,96 @@
 
         </div>
       </section>
+      
+<!-- STUDENT WITHOUT EMAIL -->
+<section class="students-section">
+
+  <div class="students-section-heading">
+    <div class="students-heading-main">
+      <div class="students-section-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+          <path d="M19 8h3M20.5 6.5v3"/>
+        </svg>
+      </div>
+      <div>
+        <h2>Student without email</h2>
+        <p>Create a student account using their first and last name.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="students-panel">
+
+    <form id="create-student-form" class="students-form">
+
+      <div class="students-form-grid">
+
+        <div class="students-field">
+          <label for="new-first-name">First name</label>
+          <input
+            type="text"
+            id="new-first-name"
+            name="first_name"
+            placeholder="Student first name"
+            maxlength="80"
+            autocomplete="given-name"
+            required
+          >
+        </div>
+
+        <div class="students-field">
+          <label for="new-last-name">Last name</label>
+          <input
+            type="text"
+            id="new-last-name"
+            name="last_name"
+            placeholder="Student last name"
+            maxlength="80"
+            autocomplete="family-name"
+            required
+          >
+        </div>
+
+      </div>
+
+      <div class="students-form-footer">
+        <p>A username and temporary password will be generated for this student.</p>
+
+        <button
+          type="submit"
+          id="create-student-button"
+          class="students-submit-button"
+        >
+          Create student account
+          <span aria-hidden="true">+</span>
+        </button>
+      </div>
+
+    </form>
+
+    <div id="credentials-box" class="student-credentials-box" hidden>
+      <div class="student-credentials-heading">
+        <h3>Student login credentials</h3>
+        <p>Share these credentials securely with the student.</p>
+      </div>
+
+      <div class="student-credential-item">
+        <span>Username</span>
+        <strong id="new-identifier"></strong>
+      </div>
+
+      <div class="student-credential-item">
+        <span>Temporary password</span>
+        <strong id="new-password"></strong>
+      </div>
+    </div>
+
+  </div>
+</section>
 
       <!-- ACTIVE STUDENTS -->
       <section class="students-section">
@@ -406,6 +496,9 @@
         <div class="academic-row">
           <strong class="row-name"></strong>
           <span class="row-details"></span>
+           <button type="button" class="row-reset" hidden>
+      New password
+    </button>
           <button type="button" class="row-delete">Remove</button>
         </div>
       </template>
