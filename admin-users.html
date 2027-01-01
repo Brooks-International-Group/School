@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="Manage BROOKS-Campus platform users.">
+  <title>Users | BROOKS-Campus Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/admin.css">
+</head>
+
+<body class="admin-dashboard-page" data-role="platform_admin">
+
+  <div class="admin-dashboard-layout">
+
+    <aside class="admin-sidebar">
+      <a href="admin-dashboard.html" class="admin-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus"
+          class="admin-brand-logo"
+        >
+        <span class="admin-brand-name">BROOKS-Campus</span>
+      </a>
+
+      <div class="admin-sidebar-section">
+        <p class="admin-sidebar-label">PLATFORM MANAGEMENT</p>
+
+        <nav class="admin-navigation">
+          <a href="admin-dashboard.html" class="admin-nav-link">
+            <span>Dashboard</span>
+          </a>
+
+          <a href="admin-schools.html" class="admin-nav-link">
+            <span>Schools</span>
+          </a>
+
+          <a href="admin-users.html" class="admin-nav-link active" aria-current="page">
+            <span>Users</span>
+          </a>
+
+          <a href="admin-reports.html" class="admin-nav-link">
+            <span>Reports</span>
+          </a>
+
+          <a href="admin-activity.html" class="admin-nav-link">
+            <span>Activity</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="admin-sidebar-bottom">
+        <div class="admin-sidebar-account">
+          <div class="admin-account-avatar">A</div>
+          <div class="admin-account-info">
+            <span class="admin-account-label">Platform Admin</span>
+          </div>
+        </div>
+
+        <button type="button" id="logout-btn" class="admin-logout-button">
+          Log out
+        </button>
+      </div>
+    </aside>
+
+    <main class="admin-dashboard-main">
+
+      <header class="admin-dashboard-header">
+        <div>
+          <p class="admin-eyebrow">PLATFORM MANAGEMENT</p>
+          <h1 class="admin-dashboard-title">Users</h1>
+          <p class="admin-dashboard-subtitle">
+            Search and manage user accounts across the platform.
+          </p>
+        </div>
+
+        <div class="admin-header-badge">
+          <span class="admin-header-status-dot"></span>
+          Administration
+        </div>
+      </header>
+
+      <section class="admin-users-section">
+
+        <div
+          id="loading"
+          class="admin-message admin-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Loading users...
+        </div>
+
+        <div
+          id="error"
+          class="admin-message admin-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        ></div>
+
+        <div
+          id="notice"
+          class="admin-message admin-message-notice"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <div class="admin-users-toolbar">
+          <form id="user-search-form" class="admin-user-search-form">
+
+            <div class="admin-user-search-field">
+              <label for="user-search">Find a user</label>
+              <input
+                type="search"
+                id="user-search"
+                name="search"
+                placeholder="Search by name or email..."
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="admin-user-filter-field">
+              <label for="user-filter">Account status</label>
+              <select id="user-filter" name="status">
+                <option value="all">All users</option>
+                <option value="active">Active</option>
+                <option value="suspended">Suspended</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              id="user-search-button"
+              class="admin-user-search-button"
+            >
+              Search users
+            </button>
+
+          </form>
+        </div>
+
+        <div class="admin-users-heading">
+          <div>
+            <p class="admin-users-eyebrow">ACCOUNT DIRECTORY</p>
+            <h2>Platform users</h2>
+            <p>Review user information and account status.</p>
+          </div>
+        </div>
+
+        <div id="user-list" class="admin-user-list"></div>
+
+        <p id="user-empty" class="admin-user-empty" hidden>
+          No users found.
+        </p>
+
+      </section>
+
+      <footer class="admin-dashboard-footer">
+        <span>BROOKS-Campus Administration</span>
+        <span>Platform User Management</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <template id="user-template">
+    <article class="admin-user-card">
+
+      <div class="admin-user-card-heading">
+        <div class="admin-user-avatar" aria-hidden="true">
+          <span class="user-initial"></span>
+        </div>
+        <div class="admin-user-identity">
+          <h2 class="user-name"></h2>
+          <p class="user-email"></p>
+        </div>
+      </div>
+
+      <div class="admin-user-information">
+        <div class="admin-user-info-item">
+          <span class="admin-user-info-label">Roles</span>
+          <p class="user-roles"></p>
+        </div>
+
+        <div class="admin-user-info-item">
+          <span class="admin-user-info-label">Account status</span>
+          <p class="user-status"></p>
+        </div>
+      </div>
+
+      <div class="admin-user-actions">
+        <button type="button" class="user-suspend">
+          Suspend
+        </button>
+
+        <button type="button" class="user-reactivate">
+          Reactivate
+        </button>
+      </div>
+
+    </article>
+  </template>
+
+  <script type="module" src="js/pages/admin-users.js"></script>
+</body>
+</html>
