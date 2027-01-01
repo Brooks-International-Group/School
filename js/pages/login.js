@@ -1,3 +1,4 @@
+import { translate } from "../translate.js";
 import * as auth from "../auth.js";
 import { validators } from "../validators.js";
 import { t, setLanguage } from "../language.js";
@@ -20,7 +21,7 @@ function setFieldError(field, key) {
 
 function setBusy(busy) {
   button.disabled = busy;
-  label.textContent = busy ? "Signing in..." : "Sign in";
+  label.textContent = busy ? "..." : translate("Sign in");
 }
 
 // Vérifie le compte puis envoie vers le bon tableau de bord.
