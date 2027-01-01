@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#202936">
+
+  <title>Admin Dashboard | BROOKS-Campus</title>
+  <meta
+    name="description"
+    content="Manage and monitor the BROOKS-Campus platform."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/admin.css">
+</head>
+
+<body class="admin-dashboard-page" data-role="platform_admin">
+
+  <div class="admin-dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+      <a href="admin-dashboard.html" class="admin-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus logo"
+          class="admin-brand-logo"
+        >
+        <span class="admin-brand-name">BROOKS-Campus</span>
+      </a>
+
+      <div class="admin-sidebar-section">
+        <span class="admin-sidebar-label">PLATFORM MANAGEMENT</span>
+
+        <nav class="admin-navigation" aria-label="Admin navigation">
+
+          <a
+            href="admin-dashboard.html"
+            class="admin-nav-link active"
+            aria-current="page"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="2"
+                stroke="currentColor" stroke-width="1.8"/>
+              <rect x="13" y="3" width="8" height="5" rx="2"
+                stroke="currentColor" stroke-width="1.8"/>
+              <rect x="13" y="10" width="8" height="11" rx="2"
+                stroke="currentColor" stroke-width="1.8"/>
+              <rect x="3" y="13" width="8" height="8" rx="2"
+                stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="admin-schools.html" class="admin-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 9h.01M15 9h.01M9 12h.01M15 12h.01"
+                stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round"/>
+            </svg>
+            <span>Schools</span>
+          </a>
+
+          <a href="admin-users.html" class="admin-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round"/>
+              <circle cx="10" cy="7" r="4"
+                stroke="currentColor" stroke-width="1.8"/>
+              <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round"/>
+            </svg>
+            <span>Users</span>
+          </a>
+
+          <a href="admin-reports.html" class="admin-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 19V5M4 19h17"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round"/>
+              <path d="m7 15 4-4 3 2 5-6"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Reports</span>
+          </a>
+
+          <a href="admin-activity.html" class="admin-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"
+                stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 7v5l3 2"
+                stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Activity</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <div class="admin-sidebar-bottom">
+
+        <div class="admin-sidebar-account">
+          <div class="admin-account-avatar">A</div>
+
+          <div class="admin-account-info">
+            <span>Platform account</span>
+            <strong>Administrator</strong>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="admin-logout-button"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10 17l5-5-5-5M15 12H3"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round"/>
+          </svg>
+          <span>Log out</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-dashboard-main">
+
+      <header class="admin-dashboard-header">
+        <div>
+          <span class="admin-eyebrow">PLATFORM OVERVIEW</span>
+          <h1 class="admin-dashboard-title">Admin Dashboard</h1>
+          <p class="admin-dashboard-subtitle">
+            Monitor and manage the BROOKS-Campus platform.
+          </p>
+        </div>
+
+        <div class="admin-header-badge">
+          <span class="admin-header-status-dot"></span>
+          Platform administration
+        </div>
+      </header>
+
+      <!-- STATUS MESSAGES -->
+      <div
+        id="loading"
+        class="admin-message admin-message-loading"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        Loading platform information...
+      </div>
+
+      <div
+        id="error"
+        class="admin-message admin-message-error"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      ></div>
+
+      <!-- WELCOME -->
+      <section class="admin-welcome-card">
+        <div>
+          <span class="admin-welcome-label">ADMINISTRATION CENTER</span>
+          <h2>Welcome to your platform overview.</h2>
+          <p>
+            Keep track of schools, users, live classes and platform reports
+            from one central workspace.
+          </p>
+        </div>
+
+        <div class="admin-welcome-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6l8-3Z"
+              stroke="currentColor" stroke-width="1.6"
+              stroke-linejoin="round"/>
+            <path d="m9 12 2 2 4-4"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- PLATFORM STATISTICS -->
+      <section class="admin-stats-section">
+
+        <div class="admin-section-heading">
+          <div>
+            <h2>Platform statistics</h2>
+            <p>Key information about platform activity.</p>
+          </div>
+        </div>
+
+        <div class="admin-stats-grid">
+
+          <!-- SCHOOLS -->
+          <article class="admin-stat-card">
+            <div class="admin-stat-top">
+              <div class="admin-stat-icon admin-icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 21h18M5 21V7l7-4 7 4v14"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01"
+                    stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="admin-stat-label">SCHOOLS</span>
+            </div>
+            <strong id="count-schools" class="admin-stat-value">—</strong>
+            <span class="admin-stat-description">Registered schools</span>
+          </article>
+
+          <!-- PENDING -->
+          <article class="admin-stat-card">
+            <div class="admin-stat-top">
+              <div class="admin-stat-icon admin-icon-orange">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"
+                    stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 7v5l3 2"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="admin-stat-label">PENDING</span>
+            </div>
+            <strong id="count-pending" class="admin-stat-value">—</strong>
+            <span class="admin-stat-description">Pending school verifications</span>
+          </article>
+
+          <!-- USERS -->
+          <article class="admin-stat-card">
+            <div class="admin-stat-top">
+              <div class="admin-stat-icon admin-icon-purple">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round"/>
+                  <circle cx="10" cy="7" r="4"
+                    stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M20 21v-2a4 4 0 0 0-3-3.87"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="admin-stat-label">USERS</span>
+            </div>
+            <strong id="count-users" class="admin-stat-value">—</strong>
+            <span class="admin-stat-description">Platform accounts</span>
+          </article>
+
+          <!-- LIVE SESSIONS -->
+          <article class="admin-stat-card">
+            <div class="admin-stat-top">
+              <div class="admin-stat-icon admin-icon-green">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="6" width="13" height="12" rx="2"
+                    stroke="currentColor" stroke-width="1.8"/>
+                  <path d="m16 10 5-3v10l-5-3"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="admin-stat-label">LIVE NOW</span>
+            </div>
+            <strong id="count-live" class="admin-stat-value">—</strong>
+            <span class="admin-stat-description">Active live classrooms</span>
+          </article>
+
+          <!-- REPORTS -->
+          <article class="admin-stat-card">
+            <div class="admin-stat-top">
+              <div class="admin-stat-icon admin-icon-red">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 9v4M12 17h.01"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round"/>
+                  <path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"
+                    stroke="currentColor" stroke-width="1.8"
+                    stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="admin-stat-label">REPORTS</span>
+            </div>
+            <strong id="count-reports" class="admin-stat-value">—</strong>
+            <span class="admin-stat-description">Reports requiring attention</span>
+          </article>
+
+        </div>
+      </section>
+
+      <footer class="admin-dashboard-footer">
+        <span>© 2026 BROOKS-Campus</span>
+        <span>Platform Administration</span>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="js/pages/admin-dashboard.js"></script>
+
+</body>
+</html>
