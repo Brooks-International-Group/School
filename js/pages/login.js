@@ -1,6 +1,6 @@
 import { translate } from "../translate.js";
 import * as auth from "../auth.js";
-import { validators } from "../validators.js";
+import { validators, toEmail } from "../validators.js";
 import { t, setLanguage } from "../language.js";
 import { go, byId } from "../app.js";
 
@@ -40,7 +40,7 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   alertBox.hidden = true;
 
-  const email = byId("email").value.trim();
+  const email = toEmail(byId("email").value);
   const password = byId("password").value;
 
   setFieldError("email", null);
