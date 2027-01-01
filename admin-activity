@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="BROOKS-Campus platform activity log.">
+
+  <title>Activity Log | BROOKS-Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/admin.css">
+</head>
+
+<body class="admin-dashboard-page" data-role="platform_admin">
+
+  <div class="admin-dashboard-layout">
+
+    <aside class="admin-sidebar">
+
+      <a href="admin-dashboard.html" class="admin-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus"
+          class="admin-brand-logo"
+        >
+        <span class="admin-brand-name">BROOKS-Campus</span>
+      </a>
+
+      <div class="admin-sidebar-section">
+        <span class="admin-sidebar-label">PLATFORM MANAGEMENT</span>
+
+        <nav class="admin-navigation">
+
+          <a href="admin-dashboard.html" class="admin-nav-link">
+            <span>Dashboard</span>
+          </a>
+
+          <a href="admin-schools.html" class="admin-nav-link">
+            <span>Schools</span>
+          </a>
+
+          <a href="admin-users.html" class="admin-nav-link">
+            <span>Users</span>
+          </a>
+
+          <a href="admin-reports.html" class="admin-nav-link">
+            <span>Reports</span>
+          </a>
+
+          <a href="admin-activity.html" class="admin-nav-link active" aria-current="page">
+            <span>Activity</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <div class="admin-sidebar-bottom">
+        <div class="admin-sidebar-account">
+          <div class="admin-account-avatar">A</div>
+          <div class="admin-account-info">
+            <span class="admin-account-label">Platform Admin</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="logout-btn"
+          class="admin-logout-button"
+        >
+          Log out
+        </button>
+      </div>
+
+    </aside>
+
+    <main class="admin-dashboard-main">
+
+      <header class="admin-dashboard-header">
+        <div>
+          <span class="admin-eyebrow">PLATFORM MONITORING</span>
+          <h1 class="admin-dashboard-title">Activity Log</h1>
+          <p class="admin-dashboard-subtitle">
+            Review important actions and events across the platform.
+          </p>
+        </div>
+
+        <div class="admin-header-badge">
+          <span class="admin-header-status-dot"></span>
+          Activity monitoring
+        </div>
+      </header>
+
+      <section class="admin-activity-section">
+
+        <div class="admin-activity-heading">
+          <div>
+            <span class="admin-eyebrow">SYSTEM HISTORY</span>
+            <h2>Recent activity</h2>
+            <p>Track important events across BROOKS-Campus.</p>
+          </div>
+
+          <div class="admin-activity-filter">
+            <label for="activity-filter">Filter activity</label>
+            <select id="activity-filter">
+              <option value="all">All activity</option>
+              <option value="school">Schools</option>
+              <option value="account">Accounts</option>
+              <option value="report">Reports</option>
+              <option value="parent_link">Parent links</option>
+              <option value="announcement">Announcements</option>
+              <option value="invitation">Invitations</option>
+              <option value="teacher">Teachers</option>
+              <option value="student">Students</option>
+            </select>
+          </div>
+        </div>
+
+        <div
+          id="loading"
+          class="admin-message admin-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Loading activity...
+        </div>
+
+        <div
+          id="error"
+          class="admin-message admin-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        ></div>
+
+        <div id="activity-list" class="admin-activity-list"></div>
+
+        <p id="activity-empty" class="admin-activity-empty" hidden>
+          No activity found for this filter.
+        </p>
+
+        <div class="admin-activity-pagination">
+          <button
+            type="button"
+            id="activity-more"
+            class="admin-activity-more"
+            hidden
+          >
+            Load more
+          </button>
+        </div>
+
+      </section>
+
+      <footer class="admin-dashboard-footer">
+        <span>© BROOKS-Campus</span>
+        <span>Platform Administration</span>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <template id="activity-template">
+    <div class="academic-row">
+      <strong class="row-name"></strong>
+      <span class="row-details"></span>
+    </div>
+  </template>
+
+  <script type="module" src="js/pages/admin-activity.js"></script>
+
+</body>
+</html>
