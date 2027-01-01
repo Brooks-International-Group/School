@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="Review and manage reports on BROOKS-Campus.">
+  <title>Reports | BROOKS-Campus Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/admin.css">
+</head>
+
+<body class="admin-dashboard-page" data-role="platform_admin">
+
+  <div class="admin-dashboard-layout">
+
+    <aside class="admin-sidebar">
+      <a href="admin-dashboard.html" class="admin-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus"
+          class="admin-brand-logo"
+        >
+        <span class="admin-brand-name">BROOKS-Campus</span>
+      </a>
+
+      <div class="admin-sidebar-section">
+        <p class="admin-sidebar-label">PLATFORM MANAGEMENT</p>
+
+        <nav class="admin-navigation">
+          <a href="admin-dashboard.html" class="admin-nav-link">
+            <span>Dashboard</span>
+          </a>
+
+          <a href="admin-schools.html" class="admin-nav-link">
+            <span>Schools</span>
+          </a>
+
+          <a href="admin-users.html" class="admin-nav-link">
+            <span>Users</span>
+          </a>
+
+          <a href="admin-reports.html" class="admin-nav-link active" aria-current="page">
+            <span>Reports</span>
+          </a>
+
+          <a href="admin-activity.html" class="admin-nav-link">
+            <span>Activity</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="admin-sidebar-bottom">
+        <div class="admin-sidebar-account">
+          <div class="admin-account-avatar">A</div>
+          <div class="admin-account-info">
+            <span class="admin-account-label">Platform Admin</span>
+          </div>
+        </div>
+
+        <button type="button" id="logout-btn" class="admin-logout-button">
+          Log out
+        </button>
+      </div>
+    </aside>
+
+    <main class="admin-dashboard-main">
+
+      <header class="admin-dashboard-header">
+        <div>
+          <p class="admin-eyebrow">PLATFORM MODERATION</p>
+          <h1 class="admin-dashboard-title">Reports</h1>
+          <p class="admin-dashboard-subtitle">
+            Review reported messages and manage moderation actions.
+          </p>
+        </div>
+
+        <div class="admin-header-badge">
+          <span class="admin-header-status-dot"></span>
+          Moderation Center
+        </div>
+      </header>
+
+      <section class="admin-reports-section">
+
+        <div
+          id="loading"
+          class="admin-message admin-message-loading"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          Loading reports...
+        </div>
+
+        <div
+          id="error"
+          class="admin-message admin-message-error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        ></div>
+
+        <div
+          id="notice"
+          class="admin-message admin-message-notice"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+
+        <div class="admin-reports-toolbar">
+          <div class="admin-reports-toolbar-heading">
+            <span class="admin-reports-toolbar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 8V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M12 16.5V16.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M10.3 4.6L2.9 17.4A1.8 1.8 0 0 0 4.5 20H19.5A1.8 1.8 0 0 0 21.1 17.4L13.7 4.6A2 2 0 0 0 10.3 4.6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </span>
+
+            <div>
+              <h2>Report queue</h2>
+              <p>Filter reports by their moderation status.</p>
+            </div>
+          </div>
+
+          <div class="admin-report-filter">
+            <label for="report-filter">Report status</label>
+            <select id="report-filter" name="status">
+              <option value="open">Open reports</option>
+              <option value="resolved">Resolved</option>
+              <option value="dismissed">Dismissed</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="report-list" class="admin-report-list"></div>
+
+        <p id="report-empty" class="admin-report-empty" hidden>
+          No reports found in this category.
+        </p>
+
+      </section>
+
+      <footer class="admin-dashboard-footer">
+        <span>BROOKS-Campus Administration</span>
+        <span>Platform Moderation</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <template id="report-template">
+    <article class="admin-report-card">
+
+      <div class="admin-report-card-header">
+        <div class="admin-report-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 8V13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12 16.5V16.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M10.3 4.6L2.9 17.4A1.8 1.8 0 0 0 4.5 20H19.5A1.8 1.8 0 0 0 21.1 17.4L13.7 4.6A2 2 0 0 0 10.3 4.6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="admin-report-heading">
+          <h2 class="report-reason"></h2>
+          <p class="report-status"></p>
+        </div>
+      </div>
+
+      <div class="admin-report-content">
+        <div class="admin-report-message-block">
+          <span class="admin-report-label">Reported message</span>
+          <p class="report-message"></p>
+        </div>
+
+        <div class="admin-report-details-block">
+          <span class="admin-report-label">Report details</span>
+          <p class="report-details"></p>
+        </div>
+      </div>
+
+      <div class="admin-report-actions">
+        <button type="button" class="report-hide">
+          Hide message
+        </button>
+
+        <button type="button" class="report-suspend">
+          Suspend author
+        </button>
+
+        <div class="admin-report-decision-actions">
+          <button type="button" class="report-dismiss">
+            Dismiss
+          </button>
+
+          <button type="button" class="report-resolve">
+            Resolve
+          </button>
+        </div>
+      </div>
+
+    </article>
+  </template>
+
+  <script type="module" src="js/pages/admin-reports.js"></script>
+</body>
+</html>
