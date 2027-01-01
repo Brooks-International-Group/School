@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#202936">
+
+  <title>Schools Management | BROOKS-Campus</title>
+  <meta name="description" content="Manage and review schools registered on BROOKS-Campus.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+
+  <link rel="stylesheet" href="css/pages/admin.css">
+</head>
+
+<body class="admin-dashboard-page" data-role="platform_admin">
+
+  <div class="admin-dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+      <a href="admin-dashboard.html" class="admin-brand">
+        <img
+          src="assets/logos/Brooks-Campus.png"
+          alt="BROOKS-Campus logo"
+          class="admin-brand-logo"
+        >
+        <span class="admin-brand-name">BROOKS-Campus</span>
+      </a>
+
+      <div class="admin-sidebar-section">
+        <span class="admin-sidebar-label">PLATFORM MANAGEMENT</span>
+
+        <nav class="admin-navigation" aria-label="Admin navigation">
+
+          <a href="admin-dashboard.html" class="admin-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="13" y="3" width="8" height="5" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="13" y="10" width="8" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="admin-schools.html" class="admin-nav-link active" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 9h.01M15 9h.01M9 12h.01M15 12h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>Schools</span>
+          </a>
+
+          <a href="admin-users.html" class="admin-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="10" cy="7" r="4" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>Users</span>
+          </a>
+
+          <a href="admin-reports.html" class="admin-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 19V5M4 19h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="m7 15 4-4 3 2 5-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Reports</span>
+          </a>
+
+          <a href="admin-activity.html" class="admin-nav-link">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Activity</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <div class="admin-sidebar-bottom">
+
+        <div class="admin-sidebar-account">
+          <div class="admin-account-avatar">A</div>
+          <div class="admin-account-info">
+            <span>Platform account</span>
+            <strong>Administrator</strong>
+          </div>
+        </div>
+
+        <button type="button" id="logout-btn" class="admin-logout-button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10 17l5-5-5-5M15 12H3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Log out</span>
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-dashboard-main">
+
+      <header class="admin-dashboard-header">
+        <div>
+          <span class="admin-eyebrow">PLATFORM MANAGEMENT</span>
+          <h1 class="admin-dashboard-title">Schools</h1>
+          <p class="admin-dashboard-subtitle">
+            Review, verify and manage registered schools.
+          </p>
+        </div>
+
+        <div class="admin-header-badge">
+          <span class="admin-header-status-dot"></span>
+          School management
+        </div>
+      </header>
+
+      <!-- STATUS MESSAGES -->
+      <div
+        id="loading"
+        class="admin-message admin-message-loading"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        Loading schools...
+      </div>
+
+      <div
+        id="error"
+        class="admin-message admin-message-error"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      ></div>
+
+      <div
+        id="notice"
+        class="admin-message admin-message-notice"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <!-- SCHOOLS MANAGEMENT -->
+      <section class="admin-schools-section">
+
+        <div class="admin-schools-heading">
+          <div>
+            <span class="admin-schools-eyebrow">ESTABLISHMENTS</span>
+            <h2>Registered schools</h2>
+            <p>Search schools and review their verification status.</p>
+          </div>
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="admin-schools-toolbar">
+
+          <div class="admin-school-search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+              <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+
+            <input
+              type="search"
+              id="school-search"
+              placeholder="Search schools..."
+              aria-label="Search schools"
+            >
+          </div>
+
+          <div class="admin-school-filter">
+            <label for="school-filter">Status</label>
+            <select id="school-filter">
+              <option value="all">All schools</option>
+              <option value="pending">Pending</option>
+              <option value="verified">Verified</option>
+              <option value="rejected">Rejected</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- SCHOOL LIST -->
+        <div id="school-list" class="admin-school-list"></div>
+
+        <p id="school-empty" class="admin-school-empty" hidden>
+          No schools found.
+        </p>
+
+      </section>
+
+      <footer class="admin-dashboard-footer">
+        <span>© 2026 BROOKS-Campus</span>
+        <span>Platform Administration</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- SCHOOL TEMPLATE -->
+  <template id="school-template">
+    <article class="admin-school-card">
+
+      <div class="admin-school-card-header">
+        <div class="admin-school-card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 10h.01M15 10h.01M9 14h.01M15 14h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="school-name"></h2>
+      <p class="school-contact"></p>
+      <p class="school-details"></p>
+      <p class="school-status"></p>
+
+      <div class="admin-school-actions">
+        <button type="button" class="school-approve">Approve</button>
+        <button type="button" class="school-reject">Reject</button>
+        <button type="button" class="school-suspend">Suspend</button>
+      </div>
+
+    </article>
+  </template>
+
+  <script type="module" src="js/pages/admin-schools.js"></script>
+
+</body>
+</html>
