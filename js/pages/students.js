@@ -4,6 +4,7 @@ import { byId, requireRole, logout } from "../app.js";
 
 let schoolId = null;
 let students = [];
+let usernames = new Map();
 
 function show(id, key) {
   byId("error").hidden = true;
@@ -26,7 +27,7 @@ async function read(query) {
 
 const table = (name) => supabase.from(name).select("*").eq("school_id", schoolId);
 
-function renderList(prefix, items, name, details, question, action) {
+function renderList(prefix, items, name, details, question, action, extra) {
   const list = byId(`${prefix}-list`);
   list.replaceChildren();
   byId(`${prefix}-empty`).hidden = items.length > 0;
@@ -48,6 +49,7 @@ function renderList(prefix, items, name, details, question, action) {
       show("notice", "ok_deleted");
       await refresh().catch(fail);
     });
+    extra?.(row, item);
     list.append(row);
   }
 }
@@ -63,8 +65,18 @@ function fillSelect(id, options) {
 function renderStudents() {
   const search = byId("student-search").value.trim().toLowerCase();
   renderList("student", students.filter((s) => s.name.toLowerCase().includes(search)),
-    (s) => s.name, () => "", "confirm_remove_student",
-    (s) => supabase.rpc("remove_student", { p_membership: s.id }));
+    (s) => s.name, (s) => usernames.get(s.id) ?? "", "confirm_remove_student",
+    (s) => supabase.rpc("remove_student", { p_membership: s.id }),
+    (row, student) => {
+      const button = row.querySelector(".row-reset");
+      if (!button || !usernames.has(student.id)) return;
+      button.hidden = false;
+      button.textContent = t("reset_password");
+      button.addEventListener("click", () => {
+        if (!window.confirm(`${t("confirm_reset_password")} ${student.name}`)) return;
+        accountAction({ action: "reset", membershipId: student.id }, button);
+      });
+    });
 }
 
 function renderRequests(requests, grades, years, classes) {
@@ -129,6 +141,10 @@ async function refresh() {
   const classLabel = (room) =>
     room ? `${room.name} (${years.find((y) => y.id === room.academic_year_id)?.name ?? ""})` : "—";
 
+  const { data: managed, error } = await supabase.rpc("managed_students", { p_school: schoolId });
+  if (error) console.error(error); // le reste de la page continue de fonctionner
+  usernames = new Map((managed ?? []).map((row) => [row.membership_id, row.username]));
+
   renderStudents();
   renderRequests(requests, grades, years, classes);
   renderList("enrollment", enrollments,
@@ -154,6 +170,37 @@ async function busy(buttonId, work) {
     byId("loading").hidden = true;
   }
 }
+
+// Crée un compte ou un nouveau mot de passe, puis affiche les identifiants une seule fois.
+async function accountAction(body, button) {
+  button.disabled = true;
+  byId("credentials-box").hidden = true;
+  byId("error").hidden = true;
+  byId("notice").hidden = true;
+  byId("loading").hidden = false;
+  const { data, error } = await supabase.functions.invoke("student-accounts", { body });
+  byId("loading").hidden = true;
+  button.disabled = false;
+  if (error) {
+    console.error(error);
+    return show("error", "err_student_account");
+  }
+  byId("new-identifier").textContent = data.username;
+  byId("new-password").textContent = data.password;
+  byId("credentials-box").hidden = false;
+  show("notice", "ok_credentials");
+  if (body.action === "create") byId("create-student-form").reset();
+  await refresh().catch(fail);
+}
+
+byId("create-student-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (!schoolId) return;
+  const firstName = byId("new-first-name").value.trim();
+  const lastName = byId("new-last-name").value.trim();
+  if (!firstName || !lastName) return show("error", "err_required");
+  accountAction({ action: "create", schoolId, firstName, lastName }, byId("create-student-button"));
+});
 
 byId("invite-student-form").addEventListener("submit", (event) => {
   event.preventDefault();
