@@ -1,6 +1,7 @@
 // Fonctions communes, importées par les scripts de js/pages/.
 import * as auth from "./auth.js";
 import { getLanguage, setLanguage } from "./language.js";
+import { translatePage } from "./translate.js";
 
 export const byId = (id) => document.getElementById(id);
 export const go = (page) => window.location.assign(page);
@@ -37,4 +38,5 @@ function addLanguageSwitcher() {
   });
   (document.querySelector('[class$="sidebar-bottom"]') ?? document.body).prepend(select);
 }
+translatePage();
 addLanguageSwitcher();
