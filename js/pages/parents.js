@@ -17,6 +17,8 @@ function fail(error) {
 }
 
 function renderList(prefix, links) {
+  // Élève sans e-mail : on affiche seulement son identifiant.
+  links = links.map((l) => ({ ...l, child_email: l.child_email.replace("@students.brooks-campus.invalid", "") }));
   const list = byId(`${prefix}-list`);
   list.replaceChildren();
   byId(`${prefix}-empty`).hidden = links.length > 0;
