@@ -540,3 +540,95 @@
     width: 100%;
   }
 }
+
+/* =========================================
+   STUDENT WITHOUT EMAIL
+========================================= */
+
+.student-credentials-box {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #cbdaf5;
+  border-radius: 12px;
+  background: #f5f8ff;
+}
+
+.student-credentials-heading {
+  margin-bottom: 16px;
+}
+
+.student-credentials-heading h3 {
+  margin: 0 0 5px;
+  color: #14213d;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.student-credentials-heading p {
+  margin: 0;
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.student-credential-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 13px 15px;
+  margin-top: 9px;
+  border: 1px solid #e1e8f4;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.student-credential-item span {
+  color: #667085;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.student-credential-item strong {
+  color: #172033;
+  font-size: 13px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.students-list .row-reset {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid #cbdaf5;
+  border-radius: 7px;
+  background: #f2f6ff;
+  color: #2457d6;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.students-list .row-reset:hover {
+  border-color: #2457d6;
+  background: #e7efff;
+}
+
+.students-list .row-reset[hidden],
+.student-credentials-box[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .student-credential-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .student-credential-item strong {
+    text-align: left;
+  }
+}
