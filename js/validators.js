@@ -11,3 +11,9 @@ export const validators = {
   forgot: ({ email }) => (!emailOk(email) ? "err_email" : null),
   reset: ({ password }) => (password.length < 8 ? "err_password" : null),
 };
+
+// "marie.jean48213" devient l'adresse technique du compte ; une adresse e-mail reste telle quelle.
+export const toEmail = (value) => {
+  const text = value.trim();
+  return !text || text.includes("@") ? text : `${text.toLowerCase()}@students.brooks-campus.invalid`;
+};
