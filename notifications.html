@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="View your BROOKS-Campus notifications.">
+  <title>Notifications | BROOKS-Campus</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/global/reset.css">
+  <link rel="stylesheet" href="css/global/variables.css">
+  <link rel="stylesheet" href="css/global/typography.css">
+  <link rel="stylesheet" href="css/global/components.css">
+  <link rel="stylesheet" href="css/global/layout.css">
+  <link rel="stylesheet" href="css/global/responsive.css">
+  <link rel="stylesheet" href="css/pages/notifications.css">
+</head>
+
+<body data-auth="required">
+
+  <main class="notifications-page">
+
+    <header class="notifications-header">
+      <a href="student-dashboard.html" id="back-link" class="notifications-back-link">
+        <span aria-hidden="true">←</span>
+        Back to dashboard
+      </a>
+
+      <button type="button" id="logout-btn" class="notifications-logout-button">
+        Log out
+      </button>
+    </header>
+
+    <section class="notifications-content">
+
+      <div class="notifications-title-area">
+        <div class="notifications-title-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M18 9C18 5.7 15.8 3 12 3C8.2 3 6 5.7 6 9C6 16 3.5 17 3.5 18H20.5C20.5 17 18 16 18 9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M10 21H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div>
+          <p class="notifications-eyebrow">YOUR ACCOUNT</p>
+          <h1>Notifications</h1>
+          <p class="notifications-subtitle">
+            Stay informed about updates from your school.
+          </p>
+        </div>
+      </div>
+
+      <div
+        id="loading"
+        class="notifications-message notifications-loading"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        Loading notifications...
+      </div>
+
+      <div
+        id="error"
+        class="notifications-message notifications-error"
+        role="alert"
+        aria-live="assertive"
+        hidden
+      ></div>
+
+      <div class="notifications-toolbar">
+        <span class="notifications-toolbar-label">Your recent updates</span>
+
+        <button type="button" id="read-all-button" class="notifications-read-all-button">
+          Mark all as read
+        </button>
+      </div>
+
+      <div id="notification-list" class="notification-list"></div>
+
+      <p id="notification-empty" class="notification-empty" hidden>
+        You don't have any notifications yet.
+      </p>
+
+    </section>
+
+    <footer class="notifications-footer">
+      <span>BROOKS-Campus</span>
+      <span>Stay connected. Stay informed.</span>
+    </footer>
+
+  </main>
+
+  <template id="notification-template">
+    <article class="notification-card">
+
+      <div class="notification-card-content">
+        <h2 class="notification-title"></h2>
+        <p class="notification-body"></p>
+        <span class="notification-date"></span>
+      </div>
+
+      <button type="button" class="notification-read">
+        Mark as read
+      </button>
+
+    </article>
+  </template>
+
+  <script type="module" src="js/pages/notifications.js"></script>
+</body>
+</html>
