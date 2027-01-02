@@ -1,4 +1,4 @@
-import { Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.5.7/+esm";
+import { DisconnectReason, Room, RoomEvent, Track } from "https://cdn.jsdelivr.net/npm/livekit-client@2.5.7/+esm";
 import { supabase } from "../supabase.js";
 import { t, applyLanguage } from "../language.js";
 import { byId, requireRole, logout } from "../app.js";
@@ -83,7 +83,10 @@ async function join() {
       .on(RoomEvent.AudioPlaybackStatusChanged, () => { byId("sound-button").hidden = room.canPlaybackAudio; })
       .on(RoomEvent.Reconnecting, () => setStatus("conn_reconnecting"))
       .on(RoomEvent.Reconnected, () => setStatus("conn_connected"))
-      .on(RoomEvent.Disconnected, reset);
+      .on(RoomEvent.Disconnected, (reason) => {
+        reset();
+        if (reason === DisconnectReason.PARTICIPANT_REMOVED) showError("err_forbidden");
+      });
 
     await room.connect(data.url, data.token);
     setStatus("conn_connected");
