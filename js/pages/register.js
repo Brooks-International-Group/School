@@ -38,6 +38,7 @@ form.addEventListener("submit", async (event) => {
   };
   const problem = validators.register(values);
   if (problem) return show("error", problem);
+  if (!byId("accept-terms")?.checked) return show("error", "err_terms");
 
   setBusy(true);
   try {
