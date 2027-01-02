@@ -5,7 +5,7 @@ const pageUrl = (page) => new URL(page, window.location.href).href;
 export const signUp = ({ firstName, lastName, email, password, language }) =>
   supabase.auth.signUp({
     email, password,
-    options: { data: { first_name: firstName, last_name: lastName, preferred_language: language }, emailRedirectTo: pageUrl("login.html") },
+    options: { data: { first_name: firstName, last_name: lastName, preferred_language: language, terms_version: "v1-draft" }, emailRedirectTo: pageUrl("login.html") },
   });
 
 export const signIn = ({ email, password }) => supabase.auth.signInWithPassword({ email, password });
